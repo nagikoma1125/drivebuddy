@@ -3,25 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#FAF6EE" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>DriveBuddy English — ドライブ英会話</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --bg-card: #1e293b;
-      --bg-card-2: #273449;
-      --border: #334155;
-      --text: #f8fafc;
-      --text-muted: #94a3b8;
-      --primary: #38bdf8;
-      --primary-dark: #0284c7;
-      --accent: #34d399;
-      --warn: #fbbf24;
-      --danger: #f87171;
-      --purple: #a78bfa;
-      --radius: 16px;
+      /* Warm Cream Light Theme for High Visibility while Driving */
+      --bg: #FAF6EE;
+      --bg-card: #FFFFFF;
+      --bg-card-2: #F4EFE4;
+      --bg-input: #FFFDF9;
+      --border: #DDD4C0;
+      --border-strong: #C4B79C;
+      --text: #1C1917;
+      --text-muted: #57534E;
+      --primary: #0369A1;
+      --primary-hover: #075985;
+      --primary-soft: #E0F2FE;
+      --accent: #047857;
+      --accent-soft: #D1FAE5;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --purple: #6D28D9;
+      --purple-soft: #EDE9FE;
+      --radius: 18px;
       --hinge-gap: 32px;
+      --shadow: 0 2px 10px rgba(28, 25, 23, 0.06);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -29,7 +38,9 @@
       margin: 0; padding: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      font-family: "Meiryo UI", "Meiryo", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      font-size: 18px;
+      line-height: 1.45;
       height: 100%;
       overflow-x: hidden;
     }
@@ -39,18 +50,18 @@
       display: flex;
       flex-direction: column;
       height: 100dvh;
-      max-width: 1400px;
+      max-width: 1440px;
       margin: 0 auto;
     }
 
-    /* Header */
+    /* Header: Icon-first & Minimal */
     .app-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 10px 14px;
-      background: rgba(15, 23, 42, 0.95);
-      border-bottom: 1px solid var(--border);
+      background: #FFFDF8;
+      border-bottom: 2px solid var(--border);
       flex-shrink: 0;
       gap: 8px;
     }
@@ -58,48 +69,54 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-weight: 800;
-      font-size: 1.05rem;
+      font-weight: 900;
+      font-size: 1.2rem;
+      color: var(--text);
       letter-spacing: -0.02em;
     }
-    .header-badges {
+    .header-icons {
       display: flex;
       align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
+      gap: 8px;
     }
-    .pill {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 9px;
+    .icon-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      padding: 7px 11px;
       border-radius: 999px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
+      background: var(--bg-card-2);
+      border: 2px solid var(--border);
+      color: var(--text);
       white-space: nowrap;
     }
-    .pill.bt { background: rgba(56, 189, 248, 0.16); border-color: var(--primary); color: #7dd3fc; }
-    .pill.phone { background: rgba(52, 211, 153, 0.14); border-color: var(--accent); color: #6ee7b7; }
-    .pill.fold { background: rgba(167, 139, 250, 0.16); border-color: var(--purple); color: #ddd6fe; }
+    .icon-badge.bt { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .icon-badge.phone { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .icon-badge.fold { background: var(--purple-soft); border-color: var(--purple); color: var(--purple); }
 
     .icon-btn {
       background: var(--bg-card);
-      border: 1px solid var(--border);
+      border: 2px solid var(--border-strong);
       color: var(--text);
-      border-radius: 12px;
-      padding: 8px 12px;
-      font-size: 0.95rem;
-      font-weight: 700;
+      border-radius: 14px;
+      padding: 8px 14px;
+      font-size: 1.2rem;
+      font-weight: 800;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
-    .icon-btn:active { transform: scale(0.97); }
+    .icon-btn:active { transform: scale(0.96); }
 
-    /* Main Content Area */
+    /* Views */
     .view { display: none; flex: 1; min-height: 0; }
     .view.active { display: flex; flex-direction: column; }
 
-    /* Responsive 2-Pane for Galaxy Z Fold6 Unfolded (>= 600px) */
+    /* Galaxy Z Fold6 Responsive 2-Pane */
     .split-layout {
       display: flex;
       flex-direction: column;
@@ -107,12 +124,12 @@
       min-height: 0;
       overflow-y: auto;
       padding: 12px;
-      gap: 12px;
+      gap: 14px;
     }
     .pane-left, .pane-right {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
       min-height: 0;
     }
 
@@ -133,37 +150,38 @@
     /* Cards */
     .card {
       background: var(--bg-card);
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow);
     }
-    .card-title {
-      font-size: 0.85rem;
-      font-weight: 800;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin: 0 0 10px 0;
+    .card-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: var(--text-muted);
+      gap: 8px;
     }
 
-    /* Alert Banner */
+    /* Banners */
     .banner {
-      padding: 12px 14px;
-      border-radius: 14px;
-      font-size: 0.88rem;
-      font-weight: 700;
+      padding: 14px 16px;
+      border-radius: 16px;
+      font-size: 1rem;
+      font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       cursor: pointer;
+      border: 2px solid transparent;
     }
-    .banner.warn { background: rgba(251, 191, 36, 0.16); border: 1px solid var(--warn); color: #fde68a; }
-    .banner.danger { background: rgba(248, 113, 113, 0.16); border: 1px solid var(--danger); color: #fecaca; }
-    .banner.ok { background: rgba(52, 211, 153, 0.15); border: 1px solid var(--accent); color: #a7f3d0; }
+    .banner.warn { background: var(--warn-soft); border-color: var(--warn); color: #78350F; }
+    .banner.danger { background: var(--danger-soft); border-color: var(--danger); color: #7F1D1D; }
+    .banner.ok { background: var(--accent-soft); border-color: var(--accent); color: #064E3B; }
 
     /* Companion Avatar */
     .avatar-box {
@@ -172,63 +190,65 @@
       gap: 14px;
     }
     .avatar-svg-wrap {
-      width: 78px;
-      height: 78px;
+      width: 82px;
+      height: 82px;
       border-radius: 50%;
       background: var(--bg-card-2);
-      border: 3px solid var(--border);
+      border: 4px solid var(--border-strong);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+      transition: all 0.25s;
     }
     .avatar-svg-wrap.listening {
       border-color: var(--accent);
-      box-shadow: 0 0 0 6px rgba(52, 211, 153, 0.2);
+      box-shadow: 0 0 0 7px rgba(4, 120, 87, 0.2);
       animation: pulse 1.6s infinite;
     }
     .avatar-svg-wrap.speaking {
       border-color: var(--primary);
-      box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.22);
+      box-shadow: 0 0 0 7px rgba(3, 105, 161, 0.2);
       animation: bounce 0.7s infinite alternate;
     }
     .avatar-svg-wrap.thinking {
       border-color: var(--warn);
-      box-shadow: 0 0 0 5px rgba(251, 191, 36, 0.2);
+      box-shadow: 0 0 0 6px rgba(180, 83, 9, 0.2);
     }
     @keyframes pulse {
       0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.04); }
+      50% { transform: scale(1.05); }
     }
     @keyframes bounce {
       from { transform: translateY(0); }
-      to { transform: translateY(-4px); }
+      to { transform: translateY(-5px); }
     }
 
     .avatar-selector {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 12px;
     }
     .avatar-opt {
       background: var(--bg-card-2);
-      border: 2px solid transparent;
-      border-radius: 12px;
-      padding: 8px 6px;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 6px;
       text-align: center;
       cursor: pointer;
       color: var(--text);
-      font-size: 0.8rem;
-      font-weight: 700;
+      font-size: 0.95rem;
+      font-weight: 800;
+      font-family: inherit;
     }
     .avatar-opt.selected {
       border-color: var(--primary);
-      background: rgba(56, 189, 248, 0.14);
+      background: var(--primary-soft);
+      color: var(--primary);
     }
 
-    /* Streak Grid */
+    /* Streak */
     .streak-row {
       display: flex;
       justify-content: space-between;
@@ -236,7 +256,7 @@
       margin-bottom: 10px;
     }
     .streak-num {
-      font-size: 1.5rem;
+      font-size: 1.9rem;
       font-weight: 900;
       color: var(--warn);
     }
@@ -247,89 +267,95 @@
     }
     .day-cell {
       background: var(--bg-card-2);
-      border-radius: 10px;
-      padding: 6px 2px;
+      border-radius: 12px;
+      padding: 7px 2px;
       text-align: center;
-      font-size: 0.72rem;
+      font-size: 0.85rem;
+      font-weight: 700;
       color: var(--text-muted);
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
     }
     .day-cell.done {
-      background: rgba(52, 211, 153, 0.2);
+      background: var(--accent-soft);
       border-color: var(--accent);
-      color: #a7f3d0;
-      font-weight: 800;
+      color: var(--accent);
+      font-weight: 900;
     }
 
-    /* Buttons */
+    /* Buttons (Large & High Contrast for Driving) */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      border: none;
-      border-radius: 14px;
-      font-weight: 800;
+      border: 2px solid transparent;
+      border-radius: 16px;
+      font-weight: 900;
       cursor: pointer;
       transition: transform 0.1s, opacity 0.15s;
       font-family: inherit;
+      line-height: 1.2;
     }
-    .btn:active { transform: scale(0.98); }
+    .btn:active { transform: scale(0.97); }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-lg { width: 100%; padding: 16px 18px; font-size: 1.08rem; }
-    .btn-md { padding: 12px 14px; font-size: 0.92rem; }
-    .btn-sm { padding: 8px 12px; font-size: 0.82rem; border-radius: 10px; }
+    .btn-xl { width: 100%; padding: 18px 20px; font-size: 1.25rem; }
+    .btn-lg { width: 100%; padding: 16px 16px; font-size: 1.12rem; }
+    .btn-md { padding: 14px 12px; font-size: 1.05rem; }
+    .btn-sm { padding: 10px 14px; font-size: 0.92rem; border-radius: 12px; }
 
-    .btn-primary { background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; }
-    .btn-accent { background: linear-gradient(135deg, #059669, #10b981); color: #fff; }
-    .btn-warn { background: linear-gradient(135deg, #d97706, #f59e0b); color: #0f172a; }
-    .btn-danger { background: linear-gradient(135deg, #dc2626, #ef4444); color: #fff; }
-    .btn-ghost { background: var(--bg-card-2); border: 1px solid var(--border); color: var(--text); }
+    .btn-primary { background: var(--primary); color: #FFFFFF; }
+    .btn-accent { background: var(--accent); color: #FFFFFF; }
+    .btn-warn { background: #D97706; color: #FFFFFF; }
+    .btn-danger { background: var(--danger); color: #FFFFFF; }
+    .btn-ghost { background: var(--bg-card-2); border-color: var(--border-strong); color: var(--text); }
 
     /* Mode Toggle */
     .segmented {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
-      background: var(--bg);
+      background: var(--bg-card-2);
       padding: 5px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
+      border-radius: 16px;
+      border: 2px solid var(--border);
     }
     .seg-btn {
       border: none;
       background: transparent;
       color: var(--text-muted);
-      padding: 10px 8px;
-      border-radius: 10px;
-      font-weight: 800;
-      font-size: 0.84rem;
+      padding: 12px 8px;
+      border-radius: 12px;
+      font-weight: 900;
+      font-size: 0.98rem;
       cursor: pointer;
+      font-family: inherit;
     }
     .seg-btn.active {
-      background: var(--primary-dark);
-      color: #fff;
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(3, 105, 161, 0.25);
     }
 
     /* Inputs */
     label.field-label {
       display: block;
-      font-size: 0.82rem;
-      font-weight: 700;
+      font-size: 0.92rem;
+      font-weight: 800;
       color: var(--text-muted);
-      margin: 10px 0 6px;
+      margin: 12px 0 6px;
     }
     input[type="text"], input[type="password"], select, textarea {
       width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      background: var(--bg-input);
+      border: 2px solid var(--border-strong);
+      border-radius: 14px;
       color: var(--text);
-      padding: 11px 12px;
-      font-size: 0.95rem;
+      padding: 12px 14px;
+      font-size: 1.05rem;
       font-family: inherit;
+      font-weight: 700;
     }
-    input:focus, select:focus, textarea:focus {
+    input:focus, select:focus {
       outline: none;
       border-color: var(--primary);
     }
@@ -338,188 +364,227 @@
     .chip-wrap {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
+      gap: 8px;
     }
     .chip {
       background: var(--bg-card-2);
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       color: var(--text);
-      padding: 8px 12px;
+      padding: 9px 14px;
       border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
+      font-size: 0.92rem;
+      font-weight: 800;
       cursor: pointer;
+      font-family: inherit;
     }
     .chip.active {
-      background: rgba(56, 189, 248, 0.2);
+      background: var(--primary-soft);
       border-color: var(--primary);
-      color: #bae6fd;
+      color: var(--primary);
     }
 
-    /* Session View Specific */
+    /* Session View Specific (Extra Large for Driving) */
     .session-top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
     }
     .timer-display {
-      font-size: 1.6rem;
+      font-size: 2.2rem;
       font-weight: 900;
       font-variant-numeric: tabular-nums;
       color: var(--primary);
+      line-height: 1;
     }
     .status-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
+      gap: 8px;
+      padding: 8px 16px;
       border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 800;
+      font-size: 1.02rem;
+      font-weight: 900;
       background: var(--bg-card-2);
+      border: 2px solid var(--border-strong);
+      color: var(--text);
     }
     .status-dot {
-      width: 10px; height: 10px; border-radius: 50%;
+      width: 14px; height: 14px; border-radius: 50%;
       background: var(--text-muted);
     }
-    .status-listening .status-dot { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
-    .status-speaking .status-dot { background: var(--primary); box-shadow: 0 0 8px var(--primary); }
+    .status-listening { background: var(--accent-soft); border-color: var(--accent); color: #064E3B; }
+    .status-listening .status-dot { background: var(--accent); }
+    .status-speaking { background: var(--primary-soft); border-color: var(--primary); color: #0C4A6E; }
+    .status-speaking .status-dot { background: var(--primary); }
+    .status-thinking { background: var(--warn-soft); border-color: var(--warn); color: #78350F; }
     .status-thinking .status-dot { background: var(--warn); }
+    .status-error { background: var(--danger-soft); border-color: var(--danger); color: #7F1D1D; }
     .status-error .status-dot { background: var(--danger); }
 
+    /* Live Speech Box + Grace Countdown Bar */
     .live-transcript-box {
-      background: var(--bg);
-      border: 2px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      min-height: 76px;
+      background: var(--bg-input);
+      border: 3px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 14px;
+      min-height: 98px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
     }
     .live-transcript-box.active-mic {
       border-color: var(--accent);
+      background: #F4FBF7;
     }
     .live-text {
-      font-size: 1.05rem;
-      line-height: 1.45;
-      color: #fff;
+      font-size: 1.32rem;
+      font-weight: 800;
+      line-height: 1.4;
+      color: var(--text);
       word-break: break-word;
     }
-    .live-placeholder { color: var(--text-muted); font-size: 0.9rem; }
+    .live-placeholder {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .grace-bar-wrap {
+      height: 10px;
+      background: var(--bg-card-2);
+      border-radius: 999px;
+      overflow: hidden;
+      display: none;
+    }
+    .grace-bar-wrap.visible { display: block; }
+    .grace-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--accent), #D97706);
+      transition: width 0.1s linear;
+    }
 
-    /* Chat Log */
+    /* Chat Log (Large, High Contrast) */
     .chat-log {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
       flex: 1;
       overflow-y: auto;
       padding: 4px 2px;
     }
     .msg {
-      padding: 12px 14px;
-      border-radius: 16px;
-      max-width: 94%;
-      line-height: 1.5;
-      font-size: 1rem;
+      padding: 14px 16px;
+      border-radius: 18px;
+      max-width: 96%;
+      line-height: 1.45;
+      font-size: 1.24rem;
+      font-weight: 700;
     }
     .msg.ai {
       align-self: flex-start;
       background: var(--bg-card-2);
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
+      color: var(--text);
     }
     .msg.user {
       align-self: flex-end;
-      background: rgba(2, 132, 199, 0.28);
-      border: 1px solid rgba(56, 189, 248, 0.5);
+      background: var(--primary-soft);
+      border: 2px solid var(--primary);
+      color: #0C4A6E;
     }
     .msg.system {
       align-self: center;
-      background: rgba(251, 191, 36, 0.12);
-      border: 1px dashed var(--warn);
-      color: #fde68a;
-      font-size: 0.86rem;
+      background: var(--warn-soft);
+      border: 2px dashed var(--warn);
+      color: #78350F;
+      font-size: 0.98rem;
       text-align: center;
     }
     .msg-meta {
-      font-size: 0.72rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
       margin-bottom: 4px;
-      font-weight: 700;
+      font-weight: 900;
     }
     .msg-jp {
-      margin-top: 6px;
-      padding-top: 6px;
-      border-top: 1px solid rgba(255,255,255,0.1);
-      font-size: 0.85rem;
-      color: #cbd5e1;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(28, 25, 23, 0.12);
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-muted);
     }
 
-    /* Sticky bottom controls on narrow cover screen */
+    /* Control Grid */
     .control-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
+    .control-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
     @media (max-width: 599px) {
       .sticky-mobile {
         position: sticky;
         bottom: 0;
-        background: rgba(15, 23, 42, 0.96);
+        background: rgba(250, 246, 238, 0.96);
         padding: 10px 0 4px;
         z-index: 10;
       }
       .chat-log { max-height: 44dvh; }
     }
 
-    /* Evaluation Report */
+    /* Evaluation */
     .score-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
+      gap: 12px;
+      margin-bottom: 14px;
     }
     .score-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
+      background: var(--bg-card-2);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
       text-align: center;
     }
     .score-val {
-      font-size: 1.8rem;
+      font-size: 2.2rem;
       font-weight: 900;
       color: var(--primary);
     }
     .eval-section {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
-      font-size: 0.92rem;
+      background: var(--bg-card-2);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      font-size: 1.05rem;
       line-height: 1.55;
+      white-space: pre-wrap;
     }
     .eval-section h4 {
-      margin: 0 0 6px;
+      margin: 0 0 8px;
       color: var(--accent);
-      font-size: 0.9rem;
+      font-size: 1.05rem;
     }
 
     /* Diagnostic Log */
     .diag-log {
-      background: #020617;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
+      background: #F4EFE4;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.74rem;
-      color: #94a3b8;
-      max-height: 120px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      max-height: 110px;
       overflow-y: auto;
       white-space: pre-wrap;
     }
@@ -529,7 +594,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.78);
+      background: rgba(28, 25, 23, 0.55);
       z-index: 100;
       align-items: center;
       justify-content: center;
@@ -538,13 +603,14 @@
     .modal-backdrop.open { display: flex; }
     .modal-card {
       background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
+      border: 2px solid var(--border-strong);
+      border-radius: 20px;
       width: 100%;
-      max-width: 560px;
+      max-width: 580px;
       max-height: 90dvh;
       overflow-y: auto;
       padding: 18px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.2);
     }
     .row-flex {
       display: flex;
@@ -556,27 +622,27 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 0;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
       gap: 10px;
     }
     .toggle-row input[type="checkbox"] {
-      width: 22px; height: 22px; accent-color: var(--primary);
+      width: 26px; height: 26px; accent-color: var(--primary); flex-shrink: 0;
     }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- HEADER -->
+    <!-- HEADER (Icon-focused) -->
     <header class="app-header">
       <div class="brand">
         <span>🚗</span>
         <span>DriveBuddy</span>
       </div>
-      <div class="header-badges">
-        <span id="audioRoutePill" class="pill phone">📱 スマホ本体</span>
-        <span id="foldModePill" class="pill fold">📱 カバー画面</span>
-        <button class="icon-btn" id="openSettingsBtn" aria-label="設定">⚙️ 設定</button>
+      <div class="header-icons">
+        <span id="audioRoutePill" class="icon-badge phone" title="音声経路">📱</span>
+        <span id="foldModePill" class="icon-badge fold" title="画面モード">📖</span>
+        <button class="icon-btn" id="openSettingsBtn" aria-label="設定" title="設定">⚙️</button>
       </div>
     </header>
 
@@ -586,26 +652,26 @@
         <!-- LEFT PANE -->
         <section class="pane-left">
           <div id="apiAlertBanner" class="banner warn" style="display:none;" onclick="openSettings()">
-            <span>🔑 Gemini APIキーが未設定です。タップして設定してください。</span>
-            <span>→</span>
+            <span>🔑 APIキー未設定（タップして設定）</span>
+            <span>⚙️</span>
           </div>
 
           <div id="micUnlockBanner" class="banner warn" onclick="unlockAudioAndMic()">
-            <span>🎤 タップしてマイク＆音声出力を有効化（運転前に1回）</span>
-            <span>有効化</span>
+            <span>🎤 タップしてマイク＆音声を準備</span>
+            <span>▶</span>
           </div>
 
           <!-- Companion Card -->
           <div class="card">
-            <div class="card-title">
-              <span>相棒アバター</span>
-              <span id="currentLevelBadge" class="pill">推定レベル: 未計測</span>
+            <div class="card-head">
+              <span>🐾 パートナー</span>
+              <span id="currentLevelBadge" class="icon-badge" style="font-size:0.88rem; padding:4px 10px;">CEFR: --</span>
             </div>
             <div class="avatar-box">
               <div id="homeAvatarWrap" class="avatar-svg-wrap"></div>
               <div>
-                <div id="homeAvatarName" style="font-size:1.1rem; font-weight:900;"></div>
-                <div id="homeAvatarQuote" style="font-size:0.86rem; color:var(--text-muted); margin-top:4px; line-height:1.4;"></div>
+                <div id="homeAvatarName" style="font-size:1.25rem; font-weight:900;"></div>
+                <div id="homeAvatarQuote" style="font-size:0.95rem; color:var(--text-muted); margin-top:4px;"></div>
               </div>
             </div>
             <div class="avatar-selector" id="avatarSelector"></div>
@@ -613,16 +679,16 @@
 
           <!-- Streak Card -->
           <div class="card">
-            <div class="card-title">
-              <span>毎日のログイン＆継続ログ</span>
-              <span id="totalSessionsLabel" style="color:var(--primary);">計 0 セッション</span>
+            <div class="card-head">
+              <span>🔥 継続ログ</span>
+              <span id="totalSessionsLabel" style="color:var(--primary); font-weight:900;">計 0 回</span>
             </div>
             <div class="streak-row">
               <div>
                 <span class="streak-num" id="streakDays">1</span>
-                <span style="font-size:0.85rem; color:var(--text-muted); font-weight:700;"> 日連続ログイン中 🔥</span>
+                <span style="font-size:1rem; color:var(--text-muted); font-weight:800;"> 日連続</span>
               </div>
-              <span id="todayDonePill" class="pill">本日未実施</span>
+              <span id="todayDonePill" class="icon-badge" style="font-size:0.88rem; padding:4px 10px;">未実施</span>
             </div>
             <div class="days-grid" id="daysGrid"></div>
           </div>
@@ -632,62 +698,61 @@
         <section class="pane-right">
           <!-- Session Setup Card -->
           <div class="card">
-            <div class="card-title">
-              <span>ドライブ英会話の設定</span>
-              <span id="activeModelBadge" class="pill">gemini-3.8-flash</span>
+            <div class="card-head">
+              <span>🎙️ セッション設定</span>
+              <span id="activeModelBadge" style="font-size:0.82rem; color:var(--primary);">gemini-3.8-flash</span>
             </div>
 
-            <label class="field-label">フィードバックモード（会話中も1タップ切替OK）</label>
             <div class="segmented" id="homeModeToggle">
-              <button class="seg-btn active" data-mode="tempo">🏃 テンポ重視（終了後まとめ）</button>
-              <button class="seg-btn" data-mode="instant">✍️ その場添削（都度リピート）</button>
+              <button class="seg-btn active" data-mode="tempo">🏃 テンポ重視</button>
+              <button class="seg-btn" data-mode="instant">✍️ その場添削</button>
             </div>
 
-            <label class="field-label">今回のトピック</label>
+            <label class="field-label">💬 テーマ</label>
             <div class="chip-wrap" id="topicChips"></div>
-            <input type="text" id="customTopicInput" placeholder="自由テーマを入力（例：最近のニュース、仕事、旅行、音楽など）" style="margin-top:8px;" />
+            <input type="text" id="customTopicInput" placeholder="自由テーマ入力（任意）" style="margin-top:10px;" />
 
-            <div class="row-flex" style="margin-top:10px;">
+            <div class="row-flex" style="margin-top:12px;">
               <div style="flex:1;">
-                <label class="field-label" style="margin-top:0;">セッション時間</label>
+                <label class="field-label" style="margin-top:0;">⏱️ 時間</label>
                 <select id="sessionMinutesSelect">
-                  <option value="5">5分（ウォームアップ）</option>
-                  <option value="10">10分（ショート）</option>
-                  <option value="15" selected>15分（標準・おすすめ）</option>
-                  <option value="20">20分（じっくり）</option>
+                  <option value="5">5分</option>
+                  <option value="10">10分</option>
+                  <option value="15" selected>15分</option>
+                  <option value="20">20分</option>
                 </select>
               </div>
               <div style="flex:1;">
-                <label class="field-label" style="margin-top:0;">AIの話す速さ</label>
+                <label class="field-label" style="margin-top:0;">🗣️ 速度</label>
                 <select id="speechRateSelect">
-                  <option value="0.85">ゆっくり (0.85x)</option>
-                  <option value="0.95" selected>標準 (0.95x)</option>
-                  <option value="1.08">ナチュラル (1.08x)</option>
+                  <option value="0.85">ゆっくり</option>
+                  <option value="0.95" selected>標準</option>
+                  <option value="1.08">速め</option>
                 </select>
               </div>
             </div>
 
-            <div style="margin-top:14px;">
-              <button class="btn btn-primary btn-lg" id="startSessionBtn">
-                🎙️ ドライブ英会話をはじめる
+            <div style="margin-top:16px;">
+              <button class="btn btn-primary btn-xl" id="startSessionBtn">
+                🎙️ 英会話をスタート
               </button>
             </div>
           </div>
 
-          <!-- Audio Diagnostics Card -->
+          <!-- Audio Diagnostics Card (Compact) -->
           <div class="card">
-            <div class="card-title">
-              <span>🔊 音声入出力テスト＆診断</span>
-              <button class="btn btn-ghost btn-sm" onclick="refreshAudioDevices()">🔄 機器再検出</button>
+            <div class="card-head">
+              <span>🔊 音声テスト</span>
+              <button class="btn btn-ghost btn-sm" onclick="refreshAudioDevices()" title="再検出">🔄</button>
             </div>
-            <div id="audioRouteDetail" style="font-size:0.84rem; color:var(--text-muted); margin-bottom:10px;">
-              オーディオ機器を確認中...
+            <div id="audioRouteDetail" style="font-size:0.9rem; color:var(--text-muted); margin-bottom:10px; font-weight:700;">
+              確認中...
             </div>
             <div class="control-grid">
-              <button class="btn btn-ghost btn-md" onclick="testSpeaker()">🔊 スピーカーテスト</button>
-              <button class="btn btn-ghost btn-md" onclick="testMicrophone()">🎤 マイクテスト (3秒)</button>
+              <button class="btn btn-ghost btn-md" onclick="testSpeaker()">🔊 出力</button>
+              <button class="btn btn-ghost btn-md" onclick="testMicrophone()">🎤 入力</button>
             </div>
-            <div id="homeDiagLog" class="diag-log" style="margin-top:10px;">診断ログ待機中...</div>
+            <div id="homeDiagLog" class="diag-log" style="margin-top:10px;">待機中...</div>
           </div>
         </section>
       </div>
@@ -696,12 +761,12 @@
     <!-- SESSION VIEW -->
     <main id="sessionView" class="view">
       <div class="split-layout">
-        <!-- LEFT PANE: Driving Controls & Live Mic -->
+        <!-- LEFT PANE: Driving Controls -->
         <section class="pane-left">
           <div class="card">
             <div class="session-top-bar">
-              <div>
-                <div style="font-size:0.75rem; color:var(--text-muted); font-weight:700;">残り時間</div>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span style="font-size:1.4rem;">⏱️</span>
                 <div id="timerDisplay" class="timer-display">15:00</div>
               </div>
               <div id="sessionStatusBadge" class="status-badge">
@@ -711,59 +776,62 @@
             </div>
 
             <!-- In-session Mode Switch -->
-            <div class="segmented" id="sessionModeToggle" style="margin-top:10px;">
-              <button class="seg-btn active" data-mode="tempo">🏃 テンポ重視</button>
-              <button class="seg-btn" data-mode="instant">✍️ その場添削</button>
+            <div class="segmented" id="sessionModeToggle" style="margin-top:12px;">
+              <button class="seg-btn active" data-mode="tempo">🏃 テンポ</button>
+              <button class="seg-btn" data-mode="instant">✍️ 添削</button>
             </div>
 
             <!-- Companion Visual -->
             <div class="avatar-box" style="margin-top:12px;">
               <div id="sessionAvatarWrap" class="avatar-svg-wrap"></div>
               <div style="min-width:0; flex:1;">
-                <div id="sessionTopicLabel" style="font-size:0.82rem; color:var(--primary); font-weight:800;"></div>
-                <div id="sessionAudioInfo" style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;"></div>
-                <div id="sessionHintText" style="font-size:0.85rem; color:#fde68a; margin-top:6px; display:none;"></div>
+                <div id="sessionTopicLabel" style="font-size:1rem; color:var(--primary); font-weight:900;"></div>
+                <div id="sessionAudioInfo" style="font-size:0.86rem; color:var(--text-muted); font-weight:700; margin-top:2px;"></div>
+                <div id="sessionHintText" style="font-size:1rem; color:var(--warn); font-weight:900; margin-top:6px; display:none;"></div>
               </div>
             </div>
           </div>
 
           <!-- Live Speech Recognition Box -->
           <div class="card">
-            <div class="card-title">
-              <span>🎤 あなたの発話（認識中）</span>
-              <span id="silenceCountdown" style="color:var(--accent); font-size:0.78rem;"></span>
+            <div class="card-head" style="margin-bottom:8px;">
+              <span>🎤 あなたの発話</span>
+              <span id="silenceCountdown" style="color:var(--accent); font-size:0.95rem; font-weight:900;"></span>
             </div>
+
             <div id="liveTranscriptBox" class="live-transcript-box">
-              <div id="liveTranscriptText" class="live-placeholder">AIが話し終わると自動で聞き取りを開始します...</div>
+              <div id="liveTranscriptText" class="live-placeholder">AIのあとに話してください...</div>
+              <div id="graceBarWrap" class="grace-bar-wrap">
+                <div id="graceBarFill" class="grace-bar-fill"></div>
+              </div>
             </div>
 
+            <!-- Main Driving Controls (Large & Clear) -->
             <div class="control-grid sticky-mobile" style="margin-top:12px;">
-              <button class="btn btn-accent btn-md" id="sendNowBtn" onclick="forceSendTranscript()">📤 今すぐ送信</button>
-              <button class="btn btn-warn btn-md" id="hintBtn" onclick="requestHint()">💡 ヒントをもらう</button>
-              <button class="btn btn-ghost btn-md" id="toggleMicBtn" onclick="manualToggleMic()">🎤 マイク再起動</button>
-              <button class="btn btn-ghost btn-md" onclick="replayLastAi()">🔁 もう一度聞く</button>
+              <button class="btn btn-accent btn-lg" id="sendNowBtn" onclick="forceSendTranscript()">📤 送信</button>
+              <button class="btn btn-warn btn-lg" id="waitMoreBtn" onclick="extendThinkingTime()">⏳ まだ考え中</button>
             </div>
 
-            <!-- Emergency Text Input fallback -->
-            <div class="row-flex" style="margin-top:10px;">
-              <input type="text" id="manualTextInput" placeholder="音声が拾いにくい時はテキスト入力も可" style="flex:1;" />
-              <button class="btn btn-primary btn-sm" onclick="sendManualText()">送信</button>
+            <!-- Secondary Icon Controls -->
+            <div class="control-grid-3" style="margin-top:10px;">
+              <button class="btn btn-ghost btn-md" onclick="requestHint()" title="ヒントをもらう">💡 ヒント</button>
+              <button class="btn btn-ghost btn-md" onclick="replayLastAi()" title="もう一度聞く">🔁 再生</button>
+              <button class="btn btn-ghost btn-md" id="turnModeQuickBtn" onclick="toggleManualTurnMode()" title="自動/手動送信切替">✋ 手動OFF</button>
             </div>
 
-            <div style="margin-top:12px;">
-              <button class="btn btn-danger btn-lg" onclick="finishSessionAndEvaluate()">
-                🏁 セッション終了＆レベル評価を聞く
-              </button>
+            <div class="control-grid" style="margin-top:10px;">
+              <button class="btn btn-ghost btn-sm" onclick="manualToggleMic()">🎤 マイク再起動</button>
+              <button class="btn btn-danger btn-sm" onclick="finishSessionAndEvaluate()">🏁 終了・評価</button>
             </div>
           </div>
         </section>
 
-        <!-- RIGHT PANE: Live Conversation Log -->
+        <!-- RIGHT PANE: Large Live Conversation Log -->
         <section class="pane-right">
           <div class="card" style="flex:1; display:flex; flex-direction:column; min-height:280px;">
-            <div class="card-title">
-              <span>💬 ライブ会話ログ</span>
-              <span id="turnCounter" style="color:var(--text-muted);">0 往復</span>
+            <div class="card-head">
+              <span>💬 会話ログ</span>
+              <span id="turnCounter" style="color:var(--primary); font-weight:900;">0 往復</span>
             </div>
             <div id="chatLog" class="chat-log"></div>
           </div>
@@ -776,30 +844,30 @@
       <div class="split-layout">
         <section class="pane-left">
           <div class="card">
-            <div class="card-title"><span>🎉 セッション完了＆評価</span></div>
+            <div class="card-head"><span>🎉 評価レポート</span></div>
             <div class="score-grid">
               <div class="score-box">
-                <div style="font-size:0.78rem; color:var(--text-muted); font-weight:700;">現在の推定レベル</div>
+                <div style="font-size:0.9rem; color:var(--text-muted); font-weight:800;">推定レベル</div>
                 <div id="evalCefr" class="score-val">--</div>
               </div>
               <div class="score-box">
-                <div style="font-size:0.78rem; color:var(--text-muted); font-weight:700;">瞬発力スコア</div>
+                <div style="font-size:0.9rem; color:var(--text-muted); font-weight:800;">瞬発力</div>
                 <div id="evalAgility" class="score-val">--</div>
               </div>
             </div>
             <div class="control-grid" style="margin-bottom:12px;">
-              <button class="btn btn-primary btn-md" onclick="speakEvaluationJp()">🔊 評価を音声で聞く</button>
-              <button class="btn btn-ghost btn-md" onclick="stopSpeaking()">⏹️ 音声を止める</button>
+              <button class="btn btn-primary btn-lg" onclick="speakEvaluationJp()">🔊 音声で聞く</button>
+              <button class="btn btn-ghost btn-lg" onclick="stopSpeaking()">⏹️ 停止</button>
             </div>
-            <button class="btn btn-accent btn-lg" onclick="goHome()">🏠 ホームへ戻る</button>
+            <button class="btn btn-accent btn-xl" onclick="goHome()">🏠 ホームへ</button>
           </div>
         </section>
 
         <section class="pane-right">
           <div class="card" style="overflow-y:auto;">
-            <div class="card-title"><span>📝 詳細フィードバック＆次の課題</span></div>
-            <div id="evalLoading" style="padding:20px; text-align:center; color:var(--primary); font-weight:800;">
-              Geminiが会話を分析してフィードバックを作成中...
+            <div class="card-head"><span>📝 フィードバック＆次の課題</span></div>
+            <div id="evalLoading" style="padding:24px; text-align:center; color:var(--primary); font-size:1.15rem; font-weight:900;">
+              分析中...
             </div>
             <div id="evalContent" style="display:none;">
               <div class="eval-section">
@@ -807,11 +875,11 @@
                 <div id="evalGood"></div>
               </div>
               <div class="eval-section">
-                <h4>💡 より自然な言い換え例</h4>
+                <h4>💡 より自然な言い換え</h4>
                 <div id="evalRephrase"></div>
               </div>
               <div class="eval-section">
-                <h4>🚀 次のレベルへ移るための課題</h4>
+                <h4>🚀 次のレベルへの課題</h4>
                 <div id="evalNext"></div>
               </div>
             </div>
@@ -824,15 +892,15 @@
   <!-- SETTINGS MODAL -->
   <div id="settingsModal" class="modal-backdrop">
     <div class="modal-card">
-      <div class="card-title" style="font-size:1rem; color:var(--text);">
-        <span>⚙️ アプリ設定（Gemini 3 & 音声）</span>
-        <button class="btn btn-ghost btn-sm" onclick="closeSettings()">✕ 閉じる</button>
+      <div class="card-head" style="font-size:1.15rem; color:var(--text);">
+        <span>⚙️ 設定</span>
+        <button class="btn btn-ghost btn-sm" onclick="closeSettings()">✕</button>
       </div>
 
-      <label class="field-label">Gemini APIキー（お使いのブラウザ内にのみ保存されます）</label>
+      <label class="field-label">🔑 Gemini APIキー</label>
       <input type="password" id="apiKeyInput" placeholder="AIza..." autocomplete="off" />
 
-      <label class="field-label">使用モデル（Gemini 3対応）</label>
+      <label class="field-label">🤖 Geminiモデル</label>
       <div class="row-flex">
         <select id="modelSelect" style="flex:1;">
           <option value="gemini-3.8-flash">gemini-3.8-flash（推奨）</option>
@@ -842,50 +910,51 @@
           <option value="gemini-3.1-pro-preview">gemini-3.1-pro-preview</option>
           <option value="gemini-2.5-flash">gemini-2.5-flash</option>
         </select>
-        <button class="btn btn-ghost btn-sm" onclick="fetchAvailableModels()">🔄 モデル自動取得</button>
+        <button class="btn btn-ghost btn-sm" onclick="fetchAvailableModels()">🔄 取得</button>
       </div>
 
       <div class="row-flex" style="margin-top:10px;">
         <button class="btn btn-ghost btn-sm" onclick="testApiConnection()">🔌 接続テスト</button>
-        <span id="apiTestStatus" style="font-size:0.82rem; color:var(--text-muted);"></span>
+        <span id="apiTestStatus" style="font-size:0.9rem; font-weight:700; color:var(--text-muted);"></span>
       </div>
 
-      <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;" />
+      <hr style="border:none; border-top:2px solid var(--border); margin:16px 0;" />
 
-      <label class="field-label">無音自動送信までの待ち時間（秒）</label>
+      <label class="field-label">⏳ 話し終わり判定（迷っている間の待ち時間）</label>
       <select id="silenceTimeoutSelect">
-        <option value="1600">1.6秒（テンポ速め）</option>
-        <option value="2200" selected>2.2秒（標準・おすすめ）</option>
-        <option value="3000">3.0秒（じっくり考える）</option>
-        <option value="4000">4.0秒（長めに待つ）</option>
+        <option value="3500">3.5秒（やや長め）</option>
+        <option value="4500" selected>4.5秒（標準・言い淀み安心）</option>
+        <option value="6000">6.0秒（じっくり考える）</option>
+        <option value="8000">8.0秒（とても長め）</option>
+        <option value="0">手動送信のみ（勝手に切らない）</option>
       </select>
 
       <div class="toggle-row" style="margin-top:8px;">
         <div>
-          <div style="font-weight:700; font-size:0.9rem;">セッション中マイク自動復旧</div>
-          <div style="font-size:0.76rem; color:var(--text-muted);">Android Chromeの無音タイムアウト後に自動再起動</div>
+          <div style="font-weight:800; font-size:0.98rem;">🧠 言いかけ自動延長（+2.5秒）</div>
+          <div style="font-size:0.82rem; color:var(--text-muted);">"and / but / I think / um" 等で止まったら自動で待つ</div>
         </div>
-        <input type="checkbox" id="autoRestartMicCheck" checked />
+        <input type="checkbox" id="smartExtendCheck" checked />
       </div>
 
       <div class="toggle-row">
         <div>
-          <div style="font-weight:700; font-size:0.9rem;">Bluetooth音切れ防止トーン</div>
-          <div style="font-size:0.76rem; color:var(--text-muted);">車載BT接続時、読み上げ直前に極短トーンで音声経路を起こす</div>
+          <div style="font-weight:800; font-size:0.98rem;">🚗 BT音切れ防止トーン</div>
+          <div style="font-size:0.82rem; color:var(--text-muted);">車載Bluetooth接続時の冒頭カット防止</div>
         </div>
         <input type="checkbox" id="btWakeToneCheck" checked />
       </div>
 
       <div class="toggle-row">
         <div>
-          <div style="font-weight:700; font-size:0.9rem;">AI発言に日本語訳を表示</div>
-          <div style="font-size:0.76rem; color:var(--text-muted);">画面ログに簡単な日本語訳を添える</div>
+          <div style="font-weight:800; font-size:0.98rem;">🇯🇵 AI発言の日本語訳を表示</div>
+          <div style="font-size:0.82rem; color:var(--text-muted);">会話ログに日本語訳を併記</div>
         </div>
         <input type="checkbox" id="showJpCheck" checked />
       </div>
 
       <div style="margin-top:16px;">
-        <button class="btn btn-primary btn-lg" onclick="saveSettings()">💾 設定を保存する</button>
+        <button class="btn btn-primary btn-xl" onclick="saveSettings()">💾 保存する</button>
       </div>
     </div>
   </div>
@@ -898,62 +967,70 @@
     const AVATARS = {
       pochi: {
         name: "柴犬 ポチ",
-        quote: "今日も安全運転でいこうワン！詰まっても大丈夫、まずは一言出してみよう！",
-        svg: `<svg viewBox="0 0 80 80" width="64" height="64"><circle cx="40" cy="42" r="26" fill="#f59e0b"/><polygon points="18,28 24,10 34,22" fill="#d97706"/><polygon points="62,28 56,10 46,22" fill="#d97706"/><ellipse cx="40" cy="48" rx="18" ry="15" fill="#fef3c7"/><circle cx="31" cy="39" r="3.2" fill="#1e293b"/><circle cx="49" cy="39" r="3.2" fill="#1e293b"/><ellipse cx="40" cy="46" rx="4.5" ry="3.2" fill="#1e293b"/><path d="M35 52 Q40 56 45 52" stroke="#1e293b" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`
+        quote: "安全運転でいこうワン！途中で詰まってもちゃんと待つからね！",
+        svg: `<svg viewBox="0 0 80 80" width="66" height="66"><circle cx="40" cy="42" r="26" fill="#F59E0B"/><polygon points="18,28 24,10 34,22" fill="#D97706"/><polygon points="62,28 56,10 46,22" fill="#D97706"/><ellipse cx="40" cy="48" rx="18" ry="15" fill="#FEF3C7"/><circle cx="31" cy="39" r="3.4" fill="#1C1917"/><circle cx="49" cy="39" r="3.4" fill="#1C1917"/><ellipse cx="40" cy="46" rx="4.5" ry="3.2" fill="#1C1917"/><path d="M35 52 Q40 56 45 52" stroke="#1C1917" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>`
       },
       mochi: {
         name: "ねこ モチ",
-        quote: "リラックスして話すニャ。言い直したい時はいつでも添削モードにしてね。",
-        svg: `<svg viewBox="0 0 80 80" width="64" height="64"><circle cx="40" cy="44" r="25" fill="#e2e8f0"/><polygon points="18,30 20,11 34,23" fill="#cbd5e1"/><polygon points="62,30 60,11 46,23" fill="#cbd5e1"/><polygon points="21,27 22,16 30,24" fill="#fda4af"/><polygon points="59,27 58,16 50,24" fill="#fda4af"/><circle cx="31" cy="41" r="3.2" fill="#1e293b"/><circle cx="49" cy="41" r="3.2" fill="#1e293b"/><polygon points="37,46 43,46 40,49" fill="#fb7185"/><path d="M34 52 Q40 55 46 52" stroke="#1e293b" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`
+        quote: "焦らずゆっくりで大丈夫ニャ。考えている間は急かさないよ。",
+        svg: `<svg viewBox="0 0 80 80" width="66" height="66"><circle cx="40" cy="44" r="25" fill="#E7E5E4"/><polygon points="18,30 20,11 34,23" fill="#D6D3D1"/><polygon points="62,30 60,11 46,23" fill="#D6D3D1"/><polygon points="21,27 22,16 30,24" fill="#FDA4AF"/><polygon points="59,27 58,16 50,24" fill="#FDA4AF"/><circle cx="31" cy="41" r="3.4" fill="#1C1917"/><circle cx="49" cy="41" r="3.4" fill="#1C1917"/><polygon points="37,46 43,46 40,49" fill="#FB7185"/><path d="M34 52 Q40 55 46 52" stroke="#1C1917" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`
       },
       hoot: {
         name: "フクロウ フート",
-        quote: "ホーホー！15分の積み重ねが瞬発力を作るよ。論理的に伝える練習をしよう。",
-        svg: `<svg viewBox="0 0 80 80" width="64" height="64"><ellipse cx="40" cy="44" rx="25" ry="26" fill="#8b5cf6"/><circle cx="31" cy="38" r="10" fill="#ede9fe"/><circle cx="49" cy="38" r="10" fill="#ede9fe"/><circle cx="31" cy="38" r="4.2" fill="#1e293b"/><circle cx="49" cy="38" r="4.2" fill="#1e293b"/><polygon points="36,44 44,44 40,51" fill="#fbbf24"/><path d="M24 22 L32 28 M56 22 L48 28" stroke="#6d28d9" stroke-width="4" stroke-linecap="round"/></svg>`
+        quote: "ホーホー！言い淀みも大切な思考時間。じっくり組み立てて話そう。",
+        svg: `<svg viewBox="0 0 80 80" width="66" height="66"><ellipse cx="40" cy="44" rx="25" ry="26" fill="#7C3AED"/><circle cx="31" cy="38" r="10" fill="#EDE9FE"/><circle cx="49" cy="38" r="10" fill="#EDE9FE"/><circle cx="31" cy="38" r="4.4" fill="#1C1917"/><circle cx="49" cy="38" r="4.4" fill="#1C1917"/><polygon points="36,44 44,44 40,51" fill="#F59E0B"/><path d="M24 22 L32 28 M56 22 L48 28" stroke="#5B21B6" stroke-width="4" stroke-linecap="round"/></svg>`
       }
     };
 
     const TOPICS = [
-      "おまかせフリートーク",
-      "今日の出来事・仕事",
-      "最近のニュース・社会",
-      "旅行・行ってみたい場所",
-      "音楽・映画・趣味",
-      "科学・テクノロジー",
-      "海外出張・ビジネス雑談"
+      "おまかせ",
+      "仕事・今日のこと",
+      "ニュース",
+      "旅行",
+      "音楽・趣味",
+      "科学・技術",
+      "ビジネス雑談"
     ];
+
+    // Words that strongly indicate the user is still mid-sentence / thinking
+    const INCOMPLETE_ENDINGS = /\b(and|but|so|or|because|if|when|that|which|who|to|for|with|in|on|at|of|a|an|the|my|your|our|their|is|are|was|were|be|have|has|had|i|i'm|i've|we|they|it|this|these|um|uh|uhh|umm|well|like|actually|maybe|probably|think|want|need|just|very|really)\s*$/i;
 
     let appState = {
       apiKey: "",
       model: "gemini-3.8-flash",
       avatar: "pochi",
-      mode: "tempo", // 'tempo' | 'instant'
+      mode: "tempo",
       topic: TOPICS[0],
       sessionMinutes: 15,
       speechRate: 0.95,
-      silenceTimeoutMs: 2200,
-      autoRestartMic: true,
+      silenceTimeoutMs: 4500, // Longer default so hesitations don't cut off the turn
+      smartExtend: true,
       btWakeTone: true,
       showJp: true,
-      lastCefr: "未計測",
+      lastCefr: "--",
       totalSessions: 0,
       streak: 1,
       lastLoginDate: "",
       activeDates: []
     };
 
-    // Runtime Session State (Strict Half-Duplex)
     let session = {
       active: false,
       phase: "IDLE", // IDLE | SPEAKING | COOLDOWN | LISTENING | THINKING
       secondsLeft: 900,
       timerId: null,
-      history: [], // { role: 'user'|'model', text, jp? }
+      history: [],
       lastAiEnglish: "",
       recognition: null,
-      finalTranscript: "",
-      interimTranscript: "",
-      silenceTimer: null,
+      // Accumulated buffer across Android Chrome's short recognition restarts!
+      accumulatedFinal: "",
+      currentSegmentFinal: "",
+      currentSegmentInterim: "",
+      graceTimer: null,
+      graceInterval: null,
+      graceDeadline: 0,
+      graceTotalMs: 4500,
+      manualTurnOnly: false,
       watchdogTimer: null,
       wakeLock: null,
       audioCtx: null,
@@ -974,9 +1051,9 @@
       const el = document.getElementById("homeDiagLog");
       const ts = new Date().toLocaleTimeString("ja-JP", { hour12: false });
       if (el) {
-        const lines = (el.textContent === "診断ログ待機中..." ? [] : el.textContent.split("\n"));
+        const lines = (el.textContent === "待機中..." ? [] : el.textContent.split("\n"));
         lines.push(`[${ts}] ${msg}`);
-        el.textContent = lines.slice(-8).join("\n");
+        el.textContent = lines.slice(-6).join("\n");
         el.scrollTop = el.scrollHeight;
       }
     }
@@ -987,20 +1064,17 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           appState = { ...appState, ...parsed };
-          // Migrate old 2.5 default if needed
-          if (appState.model === "gemini-2.5-flash-preview-05-20") {
-            appState.model = "gemini-3.8-flash";
+          // Upgrade old short timeout (<=2200ms) to comfortable 4500ms
+          if (appState.silenceTimeoutMs > 0 && appState.silenceTimeoutMs < 3000) {
+            appState.silenceTimeoutMs = 4500;
           }
         }
       } catch (e) {}
 
-      // Update daily login streak
       const today = todayStr();
       if (appState.lastLoginDate !== today) {
         if (appState.lastLoginDate) {
-          const prev = new Date(appState.lastLoginDate);
-          const now = new Date(today);
-          const diffDays = Math.round((now - prev) / 86400000);
+          const diffDays = Math.round((new Date(today) - new Date(appState.lastLoginDate)) / 86400000);
           appState.streak = (diffDays === 1) ? (appState.streak + 1) : 1;
         } else {
           appState.streak = 1;
@@ -1016,8 +1090,8 @@
 
     function updateFoldBadge() {
       const pill = document.getElementById("foldModePill");
-      const isWide = window.innerWidth >= 600;
-      pill.textContent = isWide ? "📖 Fold大画面" : "📱 カバー画面";
+      pill.textContent = window.innerWidth >= 600 ? "📖" : "📱";
+      pill.title = window.innerWidth >= 600 ? "Fold大画面モード" : "カバー画面モード";
     }
 
     /* =========================
@@ -1029,9 +1103,9 @@
       const sessInfo = document.getElementById("sessionAudioInfo");
 
       if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) {
-        pill.className = "pill phone";
-        pill.textContent = "📱 スマホ本体";
-        detail.textContent = "標準オーディオ経路を使用します。";
+        pill.className = "icon-badge phone";
+        pill.textContent = "📱";
+        detail.textContent = "📱 スマホ本体スピーカー＆マイク";
         return;
       }
       try {
@@ -1043,30 +1117,27 @@
         if (btDev) {
           session.isBluetooth = true;
           session.btDeviceName = btDev.label;
-          pill.className = "pill bt";
-          pill.textContent = `🚗 BT優先接続`;
-          detail.textContent = `🚗 Bluetooth優先接続中: ${btDev.label}（HFP切替ディレイ自動最適化ON）`;
-          if (sessInfo) sessInfo.textContent = `🚗 BT優先: ${btDev.label}`;
+          pill.className = "icon-badge bt";
+          pill.textContent = "🚗 BT";
+          detail.textContent = `🚗 BT優先: ${btDev.label}`;
+          if (sessInfo) sessInfo.textContent = `🚗 ${btDev.label}`;
           logDiag(`BT検出: ${btDev.label}`);
         } else {
           session.isBluetooth = false;
           session.btDeviceName = "";
-          pill.className = "pill phone";
-          pill.textContent = "📱 スマホ本体";
-          detail.textContent = "📱 スマホ本体スピーカー＆マイクで動作します（車載BT接続時は自動で切替）";
-          if (sessInfo) sessInfo.textContent = "📱 スマホ本体スピーカー＆マイク";
-          logDiag("スマホ本体オーディオを検出");
+          pill.className = "icon-badge phone";
+          pill.textContent = "📱";
+          detail.textContent = "📱 スマホ本体スピーカー＆マイク";
+          if (sessInfo) sessInfo.textContent = "📱 スマホ本体";
+          logDiag("スマホ本体オーディオ");
         }
       } catch (e) {
-        logDiag("機器一覧取得エラー: " + e.message);
+        logDiag("機器検出エラー: " + e.message);
       }
     }
 
     if (navigator.mediaDevices && navigator.mediaDevices.addEventListener) {
-      navigator.mediaDevices.addEventListener("devicechange", () => {
-        logDiag("オーディオ機器の変更を検知しました");
-        refreshAudioDevices();
-      });
+      navigator.mediaDevices.addEventListener("devicechange", refreshAudioDevices);
     }
 
     /* =========================
@@ -1075,29 +1146,24 @@
     async function unlockAudioAndMic() {
       const banner = document.getElementById("micUnlockBanner");
       try {
-        // Warm up Web Audio API
         const AC = window.AudioContext || window.webkitAudioContext;
         if (AC && !session.audioCtx) session.audioCtx = new AC();
         if (session.audioCtx && session.audioCtx.state === "suspended") {
           await session.audioCtx.resume();
         }
-        // Warm up SpeechSynthesis
-        if ("speechSynthesis" in window) {
-          window.speechSynthesis.getVoices();
-        }
-        // Request mic permission ONCE and immediately stop tracks so SpeechRecognition is NOT blocked!
+        if ("speechSynthesis" in window) window.speechSynthesis.getVoices();
         if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
           const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
           stream.getTracks().forEach(t => t.stop());
         }
         await refreshAudioDevices();
         banner.className = "banner ok";
-        banner.innerHTML = "<span>✅ マイク＆スピーカー準備OK！このままドライブ英会話を開始できます</span><span>OK</span>";
-        logDiag("マイク権限・音声エンジン解放完了（ストリーム即解放済）");
+        banner.innerHTML = "<span>✅ マイク＆音声 準備OK！</span><span>OK</span>";
+        logDiag("マイク＆音声エンジン準備完了");
       } catch (err) {
         banner.className = "banner danger";
-        banner.innerHTML = `<span>⚠️ マイクが拒否されました（${err.name}）。HTTPS環境とChrome権限を確認してください</span><span>再試行</span>`;
-        logDiag("マイク解放失敗: " + err.name + " / " + err.message);
+        banner.innerHTML = `<span>⚠️ マイク拒否 (${err.name})</span><span>再試行</span>`;
+        logDiag("マイク解放失敗: " + err.name);
       }
     }
 
@@ -1121,19 +1187,16 @@
     }
 
     function testSpeaker() {
-      logDiag("スピーカー出力テスト開始...");
-      speakText("Hello! DriveBuddy audio output is working clearly. Let's enjoy your drive!", "en-US", () => {
-        logDiag("スピーカー出力テスト完了 ✅");
+      logDiag("🔊 出力テスト...");
+      speakText("Hello! DriveBuddy is ready. Take your time when speaking!", "en-US", () => {
+        logDiag("🔊 出力テストOK ✅");
       });
     }
 
     function testMicrophone() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) {
-        logDiag("❌ このブラウザは音声認識(SpeechRecognition)に非対応です。Chromeをご利用ください。");
-        return;
-      }
-      logDiag("🎤 マイクテスト開始（3秒間、英語で話してみてください）...");
+      if (!SR) { logDiag("❌ 音声認識非対応"); return; }
+      logDiag("🎤 3秒間話してください...");
       const rec = new SR();
       rec.lang = "en-US";
       rec.interimResults = true;
@@ -1141,27 +1204,21 @@
       let heard = "";
       rec.onresult = (e) => {
         heard = Array.from(e.results).map(r => r[0].transcript).join(" ");
-        logDiag("認識中: " + heard);
+        logDiag("認識: " + heard);
       };
-      rec.onerror = (e) => logDiag("マイクテストエラー: " + e.error);
-      rec.onend = () => {
-        logDiag(heard ? `✅ マイク認識成功: "${heard}"` : "⚠️ 音声が検出されませんでした（音量・BT接続を確認）");
-      };
+      rec.onerror = (e) => logDiag("エラー: " + e.error);
+      rec.onend = () => logDiag(heard ? `✅ 成功: "${heard}"` : "⚠️ 音声未検出");
       try {
         rec.start();
         setTimeout(() => { try { rec.stop(); } catch (e) {} }, 3500);
-      } catch (e) {
-        logDiag("マイク起動エラー: " + e.message);
-      }
+      } catch (e) { logDiag("起動エラー: " + e.message); }
     }
 
     /* =========================
-       TTS (ANDROID-SAFE CHUNKED)
+       TTS
     ========================= */
     function stopSpeaking() {
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     }
 
     function pickBestVoice(langPrefix) {
@@ -1179,45 +1236,24 @@
       window.speechSynthesis.cancel();
       if (session.isBluetooth) playBtWakeTone();
 
-      // Split into short sentences to prevent Android Chrome TTS cutoff bug
-      const chunks = text
-        .replace(/\n+/g, " ")
-        .split(/(?<=[.!?。！？])\s+/)
-        .map(s => s.trim())
-        .filter(Boolean);
+      const chunks = text.replace(/\n+/g, " ").split(/(?<=[.!?。！？])\s+/).map(s => s.trim()).filter(Boolean);
+      if (!chunks.length) { if (onDone) onDone(); return; }
 
-      if (!chunks.length) {
-        if (onDone) onDone();
-        return;
-      }
-
-      const startDelay = session.isBluetooth ? 220 : 110; // Android cancel-silence fix
       setTimeout(() => {
         let idx = 0;
         const voice = pickBestVoice(lang.slice(0, 2));
-
         const speakNext = () => {
-          if (idx >= chunks.length) {
-            if (onDone) onDone();
-            return;
-          }
+          if (idx >= chunks.length) { if (onDone) onDone(); return; }
           const u = new SpeechSynthesisUtterance(chunks[idx]);
           u.lang = lang;
           if (voice) u.voice = voice;
           u.rate = lang.startsWith("ja") ? 1.05 : Number(appState.speechRate || 0.95);
-          u.onend = () => {
-            idx++;
-            speakNext();
-          };
-          u.onerror = (e) => {
-            logDiag("TTS警告: " + e.error);
-            idx++;
-            speakNext();
-          };
+          u.onend = () => { idx++; speakNext(); };
+          u.onerror = () => { idx++; speakNext(); };
           window.speechSynthesis.speak(u);
         };
         speakNext();
-      }, startDelay);
+      }, session.isBluetooth ? 220 : 110);
     }
 
     /* =========================
@@ -1226,31 +1262,27 @@
     function renderHome() {
       document.getElementById("apiAlertBanner").style.display = appState.apiKey ? "none" : "flex";
       document.getElementById("activeModelBadge").textContent = appState.model;
-      document.getElementById("currentLevelBadge").textContent = `推定レベル: ${appState.lastCefr}`;
-      document.getElementById("totalSessionsLabel").textContent = `計 ${appState.totalSessions} セッション`;
+      document.getElementById("currentLevelBadge").textContent = `CEFR: ${appState.lastCefr}`;
+      document.getElementById("totalSessionsLabel").textContent = `計 ${appState.totalSessions} 回`;
       document.getElementById("streakDays").textContent = appState.streak;
 
       const today = todayStr();
       const doneToday = appState.activeDates.includes(today);
       const pill = document.getElementById("todayDonePill");
-      pill.textContent = doneToday ? "✅ 本日達成" : "本日未実施";
-      pill.className = doneToday ? "pill phone" : "pill";
+      pill.textContent = doneToday ? "✅ 達成" : "未実施";
+      pill.className = doneToday ? "icon-badge phone" : "icon-badge";
 
-      // Avatar
       const av = AVATARS[appState.avatar] || AVATARS.pochi;
       document.getElementById("homeAvatarWrap").innerHTML = av.svg;
       document.getElementById("homeAvatarName").textContent = av.name;
       document.getElementById("homeAvatarQuote").textContent = av.quote;
 
-      const selWrap = document.getElementById("avatarSelector");
-      selWrap.innerHTML = Object.entries(AVATARS).map(([k, v]) => `
+      document.getElementById("avatarSelector").innerHTML = Object.entries(AVATARS).map(([k, v]) => `
         <button class="avatar-opt ${appState.avatar === k ? 'selected' : ''}" onclick="selectAvatar('${k}')">
-          <div>${v.name.split(' ')[0]}</div>
-          <div style="font-size:0.75rem; color:var(--text-muted);">${v.name.split(' ')[1]}</div>
+          ${v.name.split(' ')[1]}
         </button>
       `).join("");
 
-      // Last 7 days grid
       const grid = document.getElementById("daysGrid");
       const labels = ["日","月","火","水","木","金","土"];
       let html = "";
@@ -1263,12 +1295,9 @@
       }
       grid.innerHTML = html;
 
-      // Mode buttons
       syncModeButtons();
 
-      // Topics
-      const chipWrap = document.getElementById("topicChips");
-      chipWrap.innerHTML = TOPICS.map(t => `
+      document.getElementById("topicChips").innerHTML = TOPICS.map(t => `
         <button class="chip ${appState.topic === t ? 'active' : ''}" onclick="selectTopic('${t}')">${t}</button>
       `).join("");
 
@@ -1276,18 +1305,8 @@
       document.getElementById("speechRateSelect").value = String(appState.speechRate);
     }
 
-    function selectAvatar(key) {
-      appState.avatar = key;
-      persistState();
-      renderHome();
-    }
-
-    function selectTopic(t) {
-      appState.topic = t;
-      document.getElementById("customTopicInput").value = "";
-      persistState();
-      renderHome();
-    }
+    function selectAvatar(key) { appState.avatar = key; persistState(); renderHome(); }
+    function selectTopic(t) { appState.topic = t; document.getElementById("customTopicInput").value = ""; persistState(); renderHome(); }
 
     function syncModeButtons() {
       document.querySelectorAll("#homeModeToggle .seg-btn, #sessionModeToggle .seg-btn").forEach(btn => {
@@ -1301,21 +1320,13 @@
         persistState();
         syncModeButtons();
         if (session.active) {
-          addChatMessage("system", appState.mode === "instant"
-            ? "✍️ モード切替：その場添削モード（発言ごとにより自然な表現を提案します）"
-            : "🏃 モード切替：テンポ重視モード（会話を止めずに進め、最後にまとめて振り返ります）");
+          addChatMessage("system", appState.mode === "instant" ? "✍️ その場添削モード" : "🏃 テンポ重視モード");
         }
       });
     });
 
-    document.getElementById("sessionMinutesSelect").addEventListener("change", (e) => {
-      appState.sessionMinutes = Number(e.target.value);
-      persistState();
-    });
-    document.getElementById("speechRateSelect").addEventListener("change", (e) => {
-      appState.speechRate = Number(e.target.value);
-      persistState();
-    });
+    document.getElementById("sessionMinutesSelect").addEventListener("change", (e) => { appState.sessionMinutes = Number(e.target.value); persistState(); });
+    document.getElementById("speechRateSelect").addEventListener("change", (e) => { appState.speechRate = Number(e.target.value); persistState(); });
 
     function showView(id) {
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
@@ -1330,32 +1341,30 @@
       const sel = document.getElementById("modelSelect");
       if (!Array.from(sel.options).some(o => o.value === appState.model)) {
         const opt = document.createElement("option");
-        opt.value = appState.model;
-        opt.textContent = appState.model;
+        opt.value = appState.model; opt.textContent = appState.model;
         sel.prepend(opt);
       }
       sel.value = appState.model;
       document.getElementById("silenceTimeoutSelect").value = String(appState.silenceTimeoutMs);
-      document.getElementById("autoRestartMicCheck").checked = appState.autoRestartMic;
+      document.getElementById("smartExtendCheck").checked = appState.smartExtend;
       document.getElementById("btWakeToneCheck").checked = appState.btWakeTone;
       document.getElementById("showJpCheck").checked = appState.showJp;
       document.getElementById("apiTestStatus").textContent = "";
       document.getElementById("settingsModal").classList.add("open");
     }
 
-    function closeSettings() {
-      document.getElementById("settingsModal").classList.remove("open");
-    }
-
+    function closeSettings() { document.getElementById("settingsModal").classList.remove("open"); }
     document.getElementById("openSettingsBtn").addEventListener("click", openSettings);
 
     function saveSettings() {
       appState.apiKey = document.getElementById("apiKeyInput").value.trim();
       appState.model = document.getElementById("modelSelect").value;
       appState.silenceTimeoutMs = Number(document.getElementById("silenceTimeoutSelect").value);
-      appState.autoRestartMic = document.getElementById("autoRestartMicCheck").checked;
+      appState.smartExtend = document.getElementById("smartExtendCheck").checked;
       appState.btWakeTone = document.getElementById("btWakeToneCheck").checked;
       appState.showJp = document.getElementById("showJpCheck").checked;
+      session.manualTurnOnly = (appState.silenceTimeoutMs === 0);
+      updateTurnModeButton();
       persistState();
       renderHome();
       closeSettings();
@@ -1364,11 +1373,8 @@
     async function fetchAvailableModels(silent = false) {
       const key = document.getElementById("apiKeyInput").value.trim() || appState.apiKey;
       const status = document.getElementById("apiTestStatus");
-      if (!key) {
-        if (!silent) status.textContent = "⚠️ 先にAPIキーを入力してください";
-        return [];
-      }
-      if (!silent) status.textContent = "モデル一覧を取得中...";
+      if (!key) { if (!silent) status.textContent = "⚠️ APIキー未入力"; return []; }
+      if (!silent) status.textContent = "取得中...";
       try {
         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
         const data = await res.json();
@@ -1377,22 +1383,18 @@
           .filter(m => m.supportedGenerationMethods && m.supportedGenerationMethods.includes("generateContent"))
           .map(m => m.name.replace(/^models\//, ""))
           .filter(name => /^gemini-(3|2\.5)/i.test(name));
-
         if (models.length) {
           const sel = document.getElementById("modelSelect");
           sel.innerHTML = models.map(m => `<option value="${m}">${m}</option>`).join("");
-          // Prefer gemini-3 flash if present
           const preferred = models.find(m => /gemini-3.*flash/i.test(m)) || models[0];
           sel.value = preferred;
           appState.model = preferred;
           persistState();
-          if (!silent) status.textContent = `✅ ${models.length}個のモデルを取得（推奨: ${preferred}）`;
-        } else {
-          if (!silent) status.textContent = "⚠️ 対象モデルが見つかりませんでした";
+          if (!silent) status.textContent = `✅ ${preferred}`;
         }
         return models;
       } catch (e) {
-        if (!silent) status.textContent = "❌ 取得失敗: " + e.message;
+        if (!silent) status.textContent = "❌ " + e.message;
         return [];
       }
     }
@@ -1401,14 +1403,12 @@
       const key = document.getElementById("apiKeyInput").value.trim();
       const model = document.getElementById("modelSelect").value;
       const status = document.getElementById("apiTestStatus");
-      if (!key) { status.textContent = "⚠️ APIキーを入力してください"; return; }
-      status.textContent = "接続テスト中...";
+      if (!key) { status.textContent = "⚠️ APIキー未入力"; return; }
+      status.textContent = "テスト中...";
       try {
-        const out = await callGeminiRaw(key, model, "Reply with just: OK", []);
-        status.textContent = `✅ 接続成功 (${model}): ${out.slice(0, 24)}`;
-      } catch (e) {
-        status.textContent = "❌ 接続失敗: " + e.message;
-      }
+        const out = await callGeminiRaw(key, model, "Reply OK", []);
+        status.textContent = `✅ OK (${model})`;
+      } catch (e) { status.textContent = "❌ " + e.message; }
     }
 
     async function callGeminiRaw(apiKey, model, systemPrompt, contents, jsonMode = false) {
@@ -1440,11 +1440,8 @@
         return await callGeminiRaw(appState.apiKey, appState.model, systemPrompt, contents, jsonMode);
       } catch (e) {
         if (e.status === 404) {
-          logDiag(`モデル ${appState.model} が404のため自動探索します...`);
           const models = await fetchAvailableModels(true);
-          if (models.length) {
-            return await callGeminiRaw(appState.apiKey, appState.model, systemPrompt, contents, jsonMode);
-          }
+          if (models.length) return await callGeminiRaw(appState.apiKey, appState.model, systemPrompt, contents, jsonMode);
         }
         throw e;
       }
@@ -1499,49 +1496,64 @@
     }
 
     async function requestWakeLock() {
-      try {
-        if ("wakeLock" in navigator) {
-          session.wakeLock = await navigator.wakeLock.request("screen");
-        }
-      } catch (e) {}
+      try { if ("wakeLock" in navigator) session.wakeLock = await navigator.wakeLock.request("screen"); } catch (e) {}
+    }
+    function releaseWakeLock() {
+      if (session.wakeLock) { try { session.wakeLock.release(); } catch (e) {} session.wakeLock = null; }
     }
 
-    function releaseWakeLock() {
-      if (session.wakeLock) {
-        try { session.wakeLock.release(); } catch (e) {}
-        session.wakeLock = null;
+    function updateTurnModeButton() {
+      const btn = document.getElementById("turnModeQuickBtn");
+      if (!btn) return;
+      if (session.manualTurnOnly) {
+        btn.textContent = "✋ 手動ON";
+        btn.style.background = "var(--primary-soft)";
+        btn.style.borderColor = "var(--primary)";
+        btn.style.color = "var(--primary)";
+      } else {
+        btn.textContent = "✋ 手動OFF";
+        btn.style.background = "";
+        btn.style.borderColor = "";
+        btn.style.color = "";
+      }
+    }
+
+    function toggleManualTurnMode() {
+      session.manualTurnOnly = !session.manualTurnOnly;
+      updateTurnModeButton();
+      if (session.manualTurnOnly) {
+        clearGraceTimer();
+        document.getElementById("silenceCountdown").textContent = "✋ 手動送信モード（途中で切れません）";
+      } else if (getCombinedTranscript()) {
+        scheduleGraceSend();
       }
     }
 
     document.getElementById("startSessionBtn").addEventListener("click", startSession);
 
     async function startSession() {
-      if (!appState.apiKey) {
-        openSettings();
-        return;
-      }
+      if (!appState.apiKey) { openSettings(); return; }
       const customTopic = document.getElementById("customTopicInput").value.trim();
       const activeTopic = customTopic || appState.topic;
 
       session.active = true;
       session.history = [];
       session.secondsLeft = appState.sessionMinutes * 60;
-      session.finalTranscript = "";
-      session.interimTranscript = "";
+      session.manualTurnOnly = (appState.silenceTimeoutMs === 0);
+      resetSpeechBuffers();
 
       document.getElementById("chatLog").innerHTML = "";
       document.getElementById("sessionAvatarWrap").innerHTML = AVATARS[appState.avatar].svg;
-      document.getElementById("sessionTopicLabel").textContent = `テーマ: ${activeTopic}`;
+      document.getElementById("sessionTopicLabel").textContent = `💬 ${activeTopic}`;
       document.getElementById("sessionHintText").style.display = "none";
       document.getElementById("liveTranscriptText").innerHTML = `<span class="live-placeholder">AIの挨拶を待っています...</span>`;
       syncModeButtons();
+      updateTurnModeButton();
       showView("sessionView");
 
       await refreshAudioDevices();
       await requestWakeLock();
       startTimer();
-
-      // Kick off conversation
       await sendToGeminiAndSpeak(null, activeTopic);
     }
 
@@ -1559,31 +1571,31 @@
         updateDisplay();
         if (session.secondsLeft <= 0) {
           clearInterval(session.timerId);
-          addChatMessage("system", "⏰ 設定時間になりました！会話のキリが良いところで終了ボタンを押してください。");
+          addChatMessage("system", "⏰ 設定時間です！キリの良いところで終了を押してください。");
         }
       }, 1000);
     }
 
     function buildConversationSystemPrompt(topic) {
       const modeInstruction = appState.mode === "instant"
-        ? "MODE: Instant Correction. If the user's English has unnatural phrasing or grammar, briefly suggest ONE more natural version in 1 short sentence, invite them to keep going, and ask a natural follow-up question."
-        : "MODE: Tempo-Focused. Do NOT correct grammar during the conversation. Keep the conversation flowing naturally and encouragingly like a friendly driving partner.";
+        ? "MODE: Instant Correction. Briefly suggest ONE more natural version in 1 short sentence if helpful, then ask a natural follow-up question."
+        : "MODE: Tempo-Focused. Do NOT correct grammar during the chat. Keep the conversation warm and flowing.";
 
-      return `You are ${AVATARS[appState.avatar].name}, a warm, witty English conversation partner riding with a Japanese adult learner who is driving a car (hands-free).
-Learner's main goal: build speaking agility (瞬発力) so English comes out smoothly without freezing.
-Current Topic: ${topic}
+      return `You are ${AVATARS[appState.avatar].name}, a warm, patient English conversation partner riding with a Japanese adult learner who is driving a car.
+Learner's goal: speaking agility (瞬発力).
+Topic: ${topic}
 ${modeInstruction}
 
-CRITICAL RULES FOR DRIVING SAFETY & VOICE:
-1. Keep your English reply concise (2 to 3 short spoken sentences, under 45 words) and always end with ONE clear, easy-to-answer question to keep momentum.
-2. Output strictly valid JSON with keys:
-   - "en": your spoken English reply (plain text, no markdown, no emojis)
-   - "jp": concise natural Japanese translation of your reply`;
+CRITICAL RULES:
+1. Keep your English reply concise (2-3 short spoken sentences, under 45 words) and end with ONE clear question.
+2. Output strictly valid JSON: {"en": "spoken English without emojis/markdown", "jp": "concise Japanese translation"}`;
     }
 
     async function sendToGeminiAndSpeak(userText, topicForStart = "") {
       stopRecognitionCompletely();
-      setPhase("THINKING", "AIが返答を考えています...");
+      clearGraceTimer();
+      resetSpeechBuffers();
+      setPhase("THINKING", "考え中...");
 
       const topic = topicForStart || document.getElementById("customTopicInput").value.trim() || appState.topic;
       if (userText) {
@@ -1593,17 +1605,13 @@ CRITICAL RULES FOR DRIVING SAFETY & VOICE:
 
       const apiContents = session.history.length
         ? session.history.map(h => ({ role: h.role, parts: [{ text: h.text }] }))
-        : [{ role: "user", parts: [{ text: `Greet me warmly for our ${appState.sessionMinutes}-minute driving English session on the topic: "${topic}", and ask an easy opening question.` }] }];
+        : [{ role: "user", parts: [{ text: `Greet me warmly for our ${appState.sessionMinutes}-minute driving session on "${topic}", and ask an easy opening question.` }] }];
 
       try {
         const raw = await callGeminiWithFallback(buildConversationSystemPrompt(topic), apiContents, true);
         let parsed = { en: raw, jp: "" };
-        try {
-          parsed = JSON.parse(raw);
-        } catch (e) {
-          const m = raw.match(/\{[\s\S]*\}/);
-          if (m) parsed = JSON.parse(m[0]);
-        }
+        try { parsed = JSON.parse(raw); }
+        catch (e) { const m = raw.match(/\{[\s\S]*\}/); if (m) parsed = JSON.parse(m[0]); }
 
         const aiEn = (parsed.en || raw || "Let's keep going! What do you think?").trim();
         const aiJp = (parsed.jp || "").trim();
@@ -1612,29 +1620,107 @@ CRITICAL RULES FOR DRIVING SAFETY & VOICE:
         session.history.push({ role: "model", text: aiEn, jp: aiJp });
         addChatMessage("ai", aiEn, aiJp);
 
-        // Speak AI response (Strict Half-Duplex: Mic is OFF while speaking)
-        setPhase("SPEAKING", "AIが話しています...");
+        setPhase("SPEAKING", "AI発話中");
         speakText(aiEn, "en-US", () => {
           if (!session.active) return;
-          const cooldownMs = session.isBluetooth ? 420 : 180;
-          setPhase("COOLDOWN", "マイク切替中...");
+          setPhase("COOLDOWN", "マイク準備");
           setTimeout(() => {
-            if (session.active) startListening();
-          }, cooldownMs);
+            if (session.active) startListening(true);
+          }, session.isBluetooth ? 420 : 180);
         });
       } catch (err) {
         setPhase("ERROR", "通信エラー");
-        addChatMessage("system", `❌ Geminiエラー: ${err.message}`);
+        addChatMessage("system", `❌ エラー: ${err.message}`);
       }
     }
 
-    /* =========================
-       SPEECH RECOGNITION (HALF-DUPLEX & SAFE)
-    ========================= */
+    /* ============================================================
+       HESITATION-PROOF SPEECH RECOGNITION (ACCUMULATE + GRACE TIMER)
+       - Android Chrome's onend NEVER immediately cuts off the turn!
+       - Instead, recognized text is accumulated across pauses,
+         and the mic seamlessly restarts to catch the rest of your sentence.
+       - Turn only ends after the full silence grace period expires
+         (with auto-extension for incomplete endings) OR when you tap 送信.
+    ============================================================ */
+    function resetSpeechBuffers() {
+      session.accumulatedFinal = "";
+      session.currentSegmentFinal = "";
+      session.currentSegmentInterim = "";
+    }
+
+    function getCombinedTranscript() {
+      return [session.accumulatedFinal, session.currentSegmentFinal, session.currentSegmentInterim]
+        .filter(Boolean).join(" ").replace(/\s+/g, " ").trim();
+    }
+
+    function clearGraceTimer() {
+      clearTimeout(session.graceTimer);
+      clearInterval(session.graceInterval);
+      session.graceTimer = null;
+      session.graceInterval = null;
+      document.getElementById("graceBarWrap").classList.remove("visible");
+      if (!session.manualTurnOnly) {
+        document.getElementById("silenceCountdown").textContent = "";
+      }
+    }
+
+    function scheduleGraceSend(extraMs = 0) {
+      clearGraceTimer();
+      if (session.manualTurnOnly || appState.silenceTimeoutMs === 0) {
+        document.getElementById("silenceCountdown").textContent = "✋ 話し終えたら「📤 送信」";
+        return;
+      }
+
+      const text = getCombinedTranscript();
+      if (!text) return;
+
+      let waitMs = Number(appState.silenceTimeoutMs || 4500) + extraMs;
+      let isSmartExtended = false;
+      if (appState.smartExtend && INCOMPLETE_ENDINGS.test(text)) {
+        waitMs += 2500;
+        isSmartExtended = true;
+      }
+
+      session.graceTotalMs = waitMs;
+      session.graceDeadline = Date.now() + waitMs;
+
+      const wrap = document.getElementById("graceBarWrap");
+      const fill = document.getElementById("graceBarFill");
+      wrap.classList.add("visible");
+      fill.style.width = "100%";
+
+      const updateBar = () => {
+        const remain = Math.max(0, session.graceDeadline - Date.now());
+        const pct = Math.min(100, (remain / session.graceTotalMs) * 100);
+        fill.style.width = pct + "%";
+        const sec = (remain / 1000).toFixed(1);
+        document.getElementById("silenceCountdown").textContent =
+          (isSmartExtended ? `🧠 続き待機中 ` : `送信まで `) + `${sec}秒`;
+      };
+      updateBar();
+      session.graceInterval = setInterval(updateBar, 100);
+
+      session.graceTimer = setTimeout(() => {
+        clearGraceTimer();
+        const finalAll = getCombinedTranscript();
+        if (finalAll && session.active && session.phase === "LISTENING") {
+          handleUserSpeechReady(finalAll);
+        }
+      }, waitMs);
+    }
+
+    function extendThinkingTime() {
+      if (!session.active || session.phase !== "LISTENING") return;
+      if (getCombinedTranscript()) {
+        scheduleGraceSend(5000); // Add +5 seconds right now
+        document.getElementById("silenceCountdown").textContent = "⏳ +5秒延長しました！続きをどうぞ";
+      } else {
+        document.getElementById("silenceCountdown").textContent = "⏳ ゆっくりどうぞ（待機中）";
+      }
+    }
+
     function stopRecognitionCompletely() {
-      clearTimeout(session.silenceTimer);
       clearTimeout(session.watchdogTimer);
-      document.getElementById("silenceCountdown").textContent = "";
       if (session.recognition) {
         const r = session.recognition;
         session.recognition = null;
@@ -1647,49 +1733,47 @@ CRITICAL RULES FOR DRIVING SAFETY & VOICE:
 
     function updateLiveBox() {
       const el = document.getElementById("liveTranscriptText");
-      const combined = `${session.finalTranscript} ${session.interimTranscript}`.trim();
+      const combined = getCombinedTranscript();
       if (combined) {
         el.className = "live-text";
         el.textContent = combined;
       } else {
         el.className = "live-placeholder";
-        el.textContent = "🟢 聞き取り中... 英語で話してください（詰まったら「ヒント」ボタン）";
+        el.textContent = "🟢 話してください（途中で迷ってもすぐ切れません）";
       }
     }
 
-    function startListening() {
+    function startListening(isFreshTurn = false) {
       if (!session.active) return;
       stopRecognitionCompletely();
 
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) {
         setPhase("ERROR", "音声認識非対応");
-        addChatMessage("system", "このブラウザは音声認識非対応です。Android Chromeをご利用ください。");
         return;
       }
 
-      session.finalTranscript = "";
-      session.interimTranscript = "";
+      if (isFreshTurn) {
+        resetSpeechBuffers();
+        clearGraceTimer();
+      } else {
+        // Carry over previous segment without losing words!
+        if (session.currentSegmentFinal || session.currentSegmentInterim) {
+          session.accumulatedFinal = getCombinedTranscript();
+          session.currentSegmentFinal = "";
+          session.currentSegmentInterim = "";
+        }
+      }
+
       updateLiveBox();
-      setPhase("LISTENING", "🟢 聞き取り中（話してください）");
+      setPhase("LISTENING", "聞き取り中");
 
       const rec = new SR();
       rec.lang = "en-US";
       rec.interimResults = true;
-      rec.continuous = false; // More reliable on Android Chrome + BT HFP
+      rec.continuous = false; // Reliable across Android + BT HFP when paired with buffer accumulation
       rec.maxAlternatives = 1;
       session.recognition = rec;
-
-      const resetSilenceTimer = () => {
-        clearTimeout(session.silenceTimer);
-        document.getElementById("silenceCountdown").textContent = "発話検知中...";
-        session.silenceTimer = setTimeout(() => {
-          const text = `${session.finalTranscript} ${session.interimTranscript}`.trim();
-          if (text && session.phase === "LISTENING") {
-            handleUserSpeechReady(text);
-          }
-        }, appState.silenceTimeoutMs);
-      };
 
       rec.onresult = (event) => {
         let fin = "";
@@ -1699,51 +1783,57 @@ CRITICAL RULES FOR DRIVING SAFETY & VOICE:
           if (event.results[i].isFinal) fin += t + " ";
           else intr += t + " ";
         }
-        session.finalTranscript = fin.trim();
-        session.interimTranscript = intr.trim();
+        session.currentSegmentFinal = fin.trim();
+        session.currentSegmentInterim = intr.trim();
         updateLiveBox();
-        if (session.finalTranscript || session.interimTranscript) {
-          resetSilenceTimer();
+
+        // User is actively speaking -> reset grace countdown
+        if (getCombinedTranscript()) {
+          scheduleGraceSend();
         }
       };
 
       rec.onerror = (event) => {
         if (!session.active || session.phase !== "LISTENING") return;
         if (event.error === "not-allowed" || event.error === "service-not-allowed") {
-          setPhase("ERROR", "🔴 マイク権限エラー");
-          addChatMessage("system", "⚠️ マイク権限が拒否されました。HTTPS環境とChromeのマイク許可を確認してください。");
-          return;
+          clearGraceTimer();
+          setPhase("ERROR", "マイク拒否");
+          addChatMessage("system", "⚠️ マイク権限が拒否されました。");
         }
-        // no-speech / network / aborted -> handled smoothly in onend
       };
 
       rec.onend = () => {
         if (!session.active || session.phase !== "LISTENING") return;
-        clearTimeout(session.silenceTimer);
-        const captured = `${session.finalTranscript} ${session.interimTranscript}`.trim();
-        if (captured) {
-          handleUserSpeechReady(captured);
-        } else if (appState.autoRestartMic) {
-          setPhase("COOLDOWN", "🟡 マイク待機を再開中...");
-          session.watchdogTimer = setTimeout(() => {
-            if (session.active && session.phase === "COOLDOWN") {
-              startListening();
-            }
-          }, 320);
-        } else {
-          setPhase("IDLE", "マイク停止中（再開ボタンを押してください）");
+        // CRITICAL FIX: Do NOT send immediately on Android Chrome's short pause!
+        // Save what was heard so far and smoothly reopen mic while grace timer continues.
+        session.accumulatedFinal = getCombinedTranscript();
+        session.currentSegmentFinal = "";
+        session.currentSegmentInterim = "";
+        updateLiveBox();
+
+        if (session.accumulatedFinal && !session.graceTimer && !session.manualTurnOnly) {
+          scheduleGraceSend();
         }
+
+        session.watchdogTimer = setTimeout(() => {
+          if (session.active && session.phase === "LISTENING") {
+            startListening(false); // Seamless continuation!
+          }
+        }, 220);
       };
 
       try {
         rec.start();
       } catch (e) {
-        setPhase("ERROR", "マイク起動失敗");
+        session.watchdogTimer = setTimeout(() => {
+          if (session.active && session.phase === "LISTENING") startListening(false);
+        }, 400);
       }
     }
 
     function handleUserSpeechReady(text) {
       stopRecognitionCompletely();
+      clearGraceTimer();
       const lower = text.toLowerCase();
       if (/\b(hint please|give me a hint|need a hint)\b/.test(lower)) {
         requestHint();
@@ -1753,68 +1843,61 @@ CRITICAL RULES FOR DRIVING SAFETY & VOICE:
     }
 
     function forceSendTranscript() {
-      const captured = `${session.finalTranscript} ${session.interimTranscript}`.trim();
+      const captured = getCombinedTranscript();
       if (captured) {
         handleUserSpeechReady(captured);
       } else {
-        addChatMessage("system", "送信する発話テキストがまだありません。");
+        document.getElementById("silenceCountdown").textContent = "まだ発話がありません";
       }
     }
 
     function manualToggleMic() {
       if (!session.active) return;
       stopSpeaking();
-      startListening();
+      startListening(false);
     }
 
     function replayLastAi() {
       if (!session.lastAiEnglish) return;
       stopRecognitionCompletely();
-      setPhase("SPEAKING", "もう一度読み上げ中...");
+      clearGraceTimer();
+      setPhase("SPEAKING", "再生中");
       speakText(session.lastAiEnglish, "en-US", () => {
-        if (session.active) setTimeout(startListening, session.isBluetooth ? 400 : 160);
+        if (session.active) setTimeout(() => startListening(false), session.isBluetooth ? 400 : 160);
       });
     }
 
-    function sendManualText() {
-      const inp = document.getElementById("manualTextInput");
-      const val = inp.value.trim();
-      if (!val || !session.active) return;
-      inp.value = "";
-      stopSpeaking();
-      handleUserSpeechReady(val);
-    }
-
     /* =========================
-       HINT SUPPORT (瞬発力サポート)
+       HINT SUPPORT
     ========================= */
     async function requestHint() {
       if (!session.active) return;
       stopRecognitionCompletely();
+      clearGraceTimer();
       stopSpeaking();
-      setPhase("THINKING", "💡 言い出しヒントを作成中...");
+      setPhase("THINKING", "ヒント作成中");
 
       const lastAi = session.lastAiEnglish || "How is your day going?";
       const prompt = `The learner is driving and stuck answering: "${lastAi}".
-Give 2 very short, natural English starter phrases they can use right now.
+Give 2 very short natural English starter phrases.
 Output strictly JSON: {"starters": ["phrase 1...", "phrase 2..."], "spoken": "Try starting with: phrase 1... or phrase 2..."}`;
 
       try {
-        const raw = await callGeminiWithFallback(prompt, [{ role: "user", parts: [{ text: "Give me 2 starter hints." }] }], true);
+        const raw = await callGeminiWithFallback(prompt, [{ role: "user", parts: [{ text: "Give 2 starter hints." }] }], true);
         const parsed = JSON.parse(raw.match(/\{[\s\S]*\}/)?.[0] || raw);
         const starters = parsed.starters || ["Well, I think...", "Actually, today..."];
         const hintEl = document.getElementById("sessionHintText");
         hintEl.style.display = "block";
-        hintEl.textContent = `💡 ヒント: ${starters.join(" / ")}`;
-        addChatMessage("system", `💡 言い出しヒント:\n・${starters.join("\n・")}`);
+        hintEl.textContent = `💡 ${starters.join(" / ")}`;
+        addChatMessage("system", `💡 ヒント:\n・${starters.join("\n・")}`);
 
-        setPhase("SPEAKING", "ヒントを読み上げ中...");
+        setPhase("SPEAKING", "ヒント発話中");
         speakText(parsed.spoken || `Try saying: ${starters[0]}, or ${starters[1]}`, "en-US", () => {
-          if (session.active) setTimeout(startListening, session.isBluetooth ? 400 : 180);
+          if (session.active) setTimeout(() => startListening(false), session.isBluetooth ? 400 : 180);
         });
       } catch (e) {
-        addChatMessage("system", "ヒント取得エラー: " + e.message);
-        if (session.active) startListening();
+        addChatMessage("system", "ヒントエラー: " + e.message);
+        if (session.active) startListening(false);
       }
     }
 
@@ -1825,10 +1908,10 @@ Output strictly JSON: {"starters": ["phrase 1...", "phrase 2..."], "spoken": "Tr
       session.active = false;
       clearInterval(session.timerId);
       stopRecognitionCompletely();
+      clearGraceTimer();
       stopSpeaking();
       releaseWakeLock();
 
-      // Record completion
       const today = todayStr();
       if (!appState.activeDates.includes(today)) appState.activeDates.push(today);
       appState.totalSessions += 1;
@@ -1846,22 +1929,22 @@ Output strictly JSON: {"starters": ["phrase 1...", "phrase 2..."], "spoken": "Tr
         document.getElementById("evalContent").style.display = "block";
         document.getElementById("evalCefr").textContent = appState.lastCefr;
         document.getElementById("evalAgility").textContent = "-";
-        document.getElementById("evalGood").textContent = "まずは接続お疲れさまでした！次回は1フレーズでも声に出してみましょう。";
+        document.getElementById("evalGood").textContent = "お疲れさまでした！次回は短い一言から話してみましょう。";
         document.getElementById("evalRephrase").textContent = "発話ログがありませんでした。";
-        document.getElementById("evalNext").textContent = "短い一言（Yes, I think so. など）からスタートしてみてください。";
+        document.getElementById("evalNext").textContent = "まずは Yes / No に一言足す練習から始めましょう。";
         session.lastEvalSpeechJp = "セッションお疲れさまでした。次回は短い一言から声に出してみましょう。";
         return;
       }
 
       const transcript = session.history.map(h => `${h.role === "user" ? "Learner" : "Partner"}: ${h.text}`).join("\n");
       const evalPrompt = `You are an expert English speaking coach evaluating a Japanese driver's conversation log.
-Analyze the learner's English and return strictly valid JSON in Japanese with these keys:
+Return strictly valid JSON in Japanese:
 - "cefr": estimated speaking CEFR level (e.g., "A2+", "B1", "B1+", "B2")
-- "agility_score": integer 0-100 for speaking agility/responsiveness
-- "good_points": concise praise in Japanese (2-3 sentences)
-- "rephrase_examples": 2-3 specific examples from the learner's utterances with more natural English alternatives (in Japanese + English)
-- "next_challenge": concrete next step to reach the next CEFR level (in Japanese, 2-3 sentences)
-- "spoken_summary_jp": a warm 30-second spoken Japanese summary suitable for listening while driving (plain text, no bullet symbols)`;
+- "agility_score": integer 0-100
+- "good_points": concise praise in Japanese
+- "rephrase_examples": 2-3 specific natural English rephrases with Japanese notes
+- "next_challenge": concrete next step in Japanese
+- "spoken_summary_jp": warm 30-second spoken Japanese summary (plain text, no bullets)`;
 
       try {
         const raw = await callGeminiWithFallback(evalPrompt, [{ role: "user", parts: [{ text: transcript }] }], true);
@@ -1877,18 +1960,17 @@ Analyze the learner's English and return strictly valid JSON in Japanese with th
           ? data.rephrase_examples.join("\n")
           : (data.rephrase_examples || "");
         document.getElementById("evalNext").textContent = data.next_challenge || "";
-        session.lastEvalSpeechJp = data.spoken_summary_jp || `お疲れさまでした。推定レベルは${data.cefr}、瞬発力スコアは${data.agility_score}点です。${data.next_challenge}`;
+        session.lastEvalSpeechJp = data.spoken_summary_jp || `お疲れさまでした。推定レベルは${data.cefr}、瞬発力は${data.agility_score}点です。${data.next_challenge}`;
 
         document.getElementById("evalLoading").style.display = "none";
         document.getElementById("evalContent").style.display = "block";
       } catch (e) {
-        document.getElementById("evalLoading").textContent = "評価生成エラー: " + e.message;
+        document.getElementById("evalLoading").textContent = "評価エラー: " + e.message;
       }
     }
 
     function speakEvaluationJp() {
-      if (!session.lastEvalSpeechJp) return;
-      speakText(session.lastEvalSpeechJp, "ja-JP");
+      if (session.lastEvalSpeechJp) speakText(session.lastEvalSpeechJp, "ja-JP");
     }
 
     function goHome() {
