@@ -326,7 +326,7 @@
       padding: 12px 8px;
       border-radius: 12px;
       font-weight: 900;
-      font-size: 0.98rem;
+      font-size: 0.95rem;
       cursor: pointer;
       font-family: inherit;
     }
@@ -423,13 +423,13 @@
     .status-error { background: var(--danger-soft); border-color: var(--danger); color: #7F1D1D; }
     .status-error .status-dot { background: var(--danger); }
 
-    /* Live Speech Box + Grace Countdown Bar */
+    /* Live Speech Box + Volume Meter + Grace Countdown Bar */
     .live-transcript-box {
       background: var(--bg-input);
       border: 3px solid var(--border-strong);
       border-radius: 16px;
       padding: 14px;
-      min-height: 98px;
+      min-height: 104px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -450,6 +450,26 @@
       color: var(--text-muted);
       font-size: 1.05rem;
       font-weight: 700;
+    }
+    .meter-wrap {
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+    .meter-wrap.visible { display: flex; }
+    .meter-track {
+      flex: 1;
+      height: 14px;
+      background: var(--bg-card-2);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10B981, #0369A1);
+      transition: width 0.06s linear;
     }
     .grace-bar-wrap {
       height: 10px;
@@ -489,6 +509,14 @@
       border: 2px solid var(--border);
       color: var(--text);
     }
+    .msg.ai.tap-jp {
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+    .msg.ai.tap-jp:active {
+      background: #E8E0CF;
+      border-color: var(--primary);
+    }
     .msg.user {
       align-self: flex-end;
       background: var(--primary-soft);
@@ -517,6 +545,15 @@
       font-weight: 600;
       color: var(--text-muted);
     }
+    .msg-jp.hidden { display: none; }
+    .msg-jp-hint {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary);
+      opacity: 0.85;
+    }
+    .msg-jp-hint.hidden { display: none; }
 
     /* Control Grid */
     .control-grid {
@@ -567,12 +604,34 @@
       margin-bottom: 12px;
       font-size: 1.05rem;
       line-height: 1.55;
-      white-space: pre-wrap;
     }
     .eval-section h4 {
       margin: 0 0 8px;
       color: var(--accent);
       font-size: 1.05rem;
+    }
+    .rephrase-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .rephrase-card:last-child { margin-bottom: 0; }
+    .rephrase-orig {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .rephrase-nat {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .rephrase-note {
+      font-size: 0.92rem;
+      color: var(--text);
     }
 
     /* Diagnostic Log */
@@ -703,12 +762,19 @@
               <span id="activeModelBadge" style="font-size:0.82rem; color:var(--primary);">gemini-3.8-flash</span>
             </div>
 
+            <label class="field-label" style="margin-top:0;">🎯 音声聞き取りエンジン</label>
+            <div class="segmented" id="homeSttToggle">
+              <button class="seg-btn active" data-stt="gemini_audio">🧠 AI高精度（推奨）</button>
+              <button class="seg-btn" data-stt="browser">📝 標準（リアルタイム）</button>
+            </div>
+
+            <label class="field-label">💬 フィードバックモード</label>
             <div class="segmented" id="homeModeToggle">
               <button class="seg-btn active" data-mode="tempo">🏃 テンポ重視</button>
               <button class="seg-btn" data-mode="instant">✍️ その場添削</button>
             </div>
 
-            <label class="field-label">💬 テーマ</label>
+            <label class="field-label">📌 テーマ</label>
             <div class="chip-wrap" id="topicChips"></div>
             <input type="text" id="customTopicInput" placeholder="自由テーマ入力（任意）" style="margin-top:10px;" />
 
@@ -795,12 +861,17 @@
           <!-- Live Speech Recognition Box -->
           <div class="card">
             <div class="card-head" style="margin-bottom:8px;">
-              <span>🎤 あなたの発話</span>
+              <span id="liveBoxTitle">🎤 あなたの発話</span>
               <span id="silenceCountdown" style="color:var(--accent); font-size:0.95rem; font-weight:900;"></span>
             </div>
 
             <div id="liveTranscriptBox" class="live-transcript-box">
               <div id="liveTranscriptText" class="live-placeholder">AIのあとに話してください...</div>
+              <div id="volumeMeterWrap" class="meter-wrap">
+                <span style="font-size:0.88rem; font-weight:800; color:var(--accent);">🔊</span>
+                <div class="meter-track"><div id="volumeMeterFill" class="meter-fill"></div></div>
+                <span id="volumeStateText" style="font-size:0.82rem; font-weight:800; color:var(--text-muted); min-width:54px; text-align:right;">待機</span>
+              </div>
               <div id="graceBarWrap" class="grace-bar-wrap">
                 <div id="graceBarFill" class="grace-bar-fill"></div>
               </div>
@@ -872,7 +943,7 @@
             <div id="evalContent" style="display:none;">
               <div class="eval-section">
                 <h4>✨ 良かった点</h4>
-                <div id="evalGood"></div>
+                <div id="evalGood" style="white-space:pre-wrap;"></div>
               </div>
               <div class="eval-section">
                 <h4>💡 より自然な言い換え</h4>
@@ -880,7 +951,7 @@
               </div>
               <div class="eval-section">
                 <h4>🚀 次のレベルへの課題</h4>
-                <div id="evalNext"></div>
+                <div id="evalNext" style="white-space:pre-wrap;"></div>
               </div>
             </div>
           </div>
@@ -920,6 +991,12 @@
 
       <hr style="border:none; border-top:2px solid var(--border); margin:16px 0;" />
 
+      <label class="field-label">🎯 音声聞き取りエンジン</label>
+      <select id="sttEngineSelect">
+        <option value="gemini_audio">🧠 AI高精度聞き取り（Gemini直接・車内/訛りに強い）</option>
+        <option value="browser">📝 標準ブラウザ文字起こし（リアルタイム表示）</option>
+      </select>
+
       <label class="field-label">⏳ 話し終わり判定（迷っている間の待ち時間）</label>
       <select id="silenceTimeoutSelect">
         <option value="3500">3.5秒（やや長め）</option>
@@ -932,7 +1009,7 @@
       <div class="toggle-row" style="margin-top:8px;">
         <div>
           <div style="font-weight:800; font-size:0.98rem;">🧠 言いかけ自動延長（+2.5秒）</div>
-          <div style="font-size:0.82rem; color:var(--text-muted);">"and / but / I think / um" 等で止まったら自動で待つ</div>
+          <div style="font-size:0.82rem; color:var(--text-muted);">標準モード時、and/but/um等で止まったら自動延長</div>
         </div>
         <input type="checkbox" id="smartExtendCheck" checked />
       </div>
@@ -947,8 +1024,8 @@
 
       <div class="toggle-row">
         <div>
-          <div style="font-weight:800; font-size:0.98rem;">🇯🇵 AI発言の日本語訳を表示</div>
-          <div style="font-size:0.82rem; color:var(--text-muted);">会話ログに日本語訳を併記</div>
+          <div style="font-weight:800; font-size:0.98rem;">🇯🇵 AI発言の日本語訳を常に表示</div>
+          <div style="font-size:0.82rem; color:var(--text-muted);">OFFでもAIの英語をタップすると日本語訳を表示</div>
         </div>
         <input type="checkbox" id="showJpCheck" checked />
       </div>
@@ -967,12 +1044,12 @@
     const AVATARS = {
       pochi: {
         name: "柴犬 ポチ",
-        quote: "安全運転でいこうワン！途中で詰まってもちゃんと待つからね！",
+        quote: "安全運転でいこうワン！AI高精度聞き取りで車内でもバッチリ聞き取るよ！",
         svg: `<svg viewBox="0 0 80 80" width="66" height="66"><circle cx="40" cy="42" r="26" fill="#F59E0B"/><polygon points="18,28 24,10 34,22" fill="#D97706"/><polygon points="62,28 56,10 46,22" fill="#D97706"/><ellipse cx="40" cy="48" rx="18" ry="15" fill="#FEF3C7"/><circle cx="31" cy="39" r="3.4" fill="#1C1917"/><circle cx="49" cy="39" r="3.4" fill="#1C1917"/><ellipse cx="40" cy="46" rx="4.5" ry="3.2" fill="#1C1917"/><path d="M35 52 Q40 56 45 52" stroke="#1C1917" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>`
       },
       mochi: {
         name: "ねこ モチ",
-        quote: "焦らずゆっくりで大丈夫ニャ。考えている間は急かさないよ。",
+        quote: "焦らずゆっくりで大丈夫ニャ。途中で詰まってもちゃんと待ってるよ。",
         svg: `<svg viewBox="0 0 80 80" width="66" height="66"><circle cx="40" cy="44" r="25" fill="#E7E5E4"/><polygon points="18,30 20,11 34,23" fill="#D6D3D1"/><polygon points="62,30 60,11 46,23" fill="#D6D3D1"/><polygon points="21,27 22,16 30,24" fill="#FDA4AF"/><polygon points="59,27 58,16 50,24" fill="#FDA4AF"/><circle cx="31" cy="41" r="3.4" fill="#1C1917"/><circle cx="49" cy="41" r="3.4" fill="#1C1917"/><polygon points="37,46 43,46 40,49" fill="#FB7185"/><path d="M34 52 Q40 55 46 52" stroke="#1C1917" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`
       },
       hoot: {
@@ -992,18 +1069,18 @@
       "ビジネス雑談"
     ];
 
-    // Words that strongly indicate the user is still mid-sentence / thinking
     const INCOMPLETE_ENDINGS = /\b(and|but|so|or|because|if|when|that|which|who|to|for|with|in|on|at|of|a|an|the|my|your|our|their|is|are|was|were|be|have|has|had|i|i'm|i've|we|they|it|this|these|um|uh|uhh|umm|well|like|actually|maybe|probably|think|want|need|just|very|really)\s*$/i;
 
     let appState = {
       apiKey: "",
       model: "gemini-3.8-flash",
       avatar: "pochi",
+      sttEngine: "gemini_audio",
       mode: "tempo",
       topic: TOPICS[0],
       sessionMinutes: 15,
       speechRate: 0.95,
-      silenceTimeoutMs: 4500, // Longer default so hesitations don't cut off the turn
+      silenceTimeoutMs: 4500,
       smartExtend: true,
       btWakeTone: true,
       showJp: true,
@@ -1016,16 +1093,24 @@
 
     let session = {
       active: false,
-      phase: "IDLE", // IDLE | SPEAKING | COOLDOWN | LISTENING | THINKING
+      phase: "IDLE",
       secondsLeft: 900,
       timerId: null,
       history: [],
       lastAiEnglish: "",
       recognition: null,
-      // Accumulated buffer across Android Chrome's short recognition restarts!
       accumulatedFinal: "",
       currentSegmentFinal: "",
       currentSegmentInterim: "",
+      mediaStream: null,
+      mediaRecorder: null,
+      audioChunks: [],
+      audioMimeType: "audio/webm",
+      analyser: null,
+      vadRafId: null,
+      noiseFloor: 8,
+      hasSpokenAudio: false,
+      audioStartTs: 0,
       graceTimer: null,
       graceInterval: null,
       graceDeadline: 0,
@@ -1064,10 +1149,10 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           appState = { ...appState, ...parsed };
-          // Upgrade old short timeout (<=2200ms) to comfortable 4500ms
           if (appState.silenceTimeoutMs > 0 && appState.silenceTimeoutMs < 3000) {
             appState.silenceTimeoutMs = 4500;
           }
+          if (!appState.sttEngine) appState.sttEngine = "gemini_audio";
         }
       } catch (e) {}
 
@@ -1153,7 +1238,9 @@
         }
         if ("speechSynthesis" in window) window.speechSynthesis.getVoices();
         if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const stream = await navigator.mediaDevices.getUserMedia({
+            audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+          });
           stream.getTracks().forEach(t => t.stop());
         }
         await refreshAudioDevices();
@@ -1193,7 +1280,42 @@
       });
     }
 
-    function testMicrophone() {
+    async function testMicrophone() {
+      if (appState.sttEngine === "gemini_audio" && appState.apiKey && window.MediaRecorder) {
+        logDiag("🎙️ AI高精度マイクテスト（3秒話してください）...");
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({
+            audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+          });
+          const mime = pickSupportedAudioMime();
+          const rec = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
+          const chunks = [];
+          rec.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+          rec.onstop = async () => {
+            stream.getTracks().forEach(t => t.stop());
+            const blob = new Blob(chunks, { type: mime || "audio/webm" });
+            logDiag(`録音完了(${Math.round(blob.size/1024)}KB)、AI解析中...`);
+            try {
+              const b64 = await blobToBase64(blob);
+              const cleanMime = (mime || "audio/webm").split(";")[0];
+              const text = await callGeminiWithFallback(
+                "Transcribe the user's speech accurately. Reply with ONLY the transcribed text.",
+                [{ role: "user", parts: [{ inlineData: { mimeType: cleanMime, data: b64 } }, { text: "Transcribe." }] }],
+                false
+              );
+              logDiag(`✅ AI聞き取り成功: "${text.trim()}"`);
+            } catch (err) {
+              logDiag("❌ AI解析エラー: " + err.message);
+            }
+          };
+          rec.start();
+          setTimeout(() => { if (rec.state !== "inactive") rec.stop(); }, 3200);
+        } catch (e) {
+          logDiag("マイク起動エラー: " + e.message);
+        }
+        return;
+      }
+
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) { logDiag("❌ 音声認識非対応"); return; }
       logDiag("🎤 3秒間話してください...");
@@ -1296,6 +1418,7 @@
       grid.innerHTML = html;
 
       syncModeButtons();
+      syncSttButtons();
 
       document.getElementById("topicChips").innerHTML = TOPICS.map(t => `
         <button class="chip ${appState.topic === t ? 'active' : ''}" onclick="selectTopic('${t}')">${t}</button>
@@ -1313,6 +1436,20 @@
         btn.classList.toggle("active", btn.dataset.mode === appState.mode);
       });
     }
+
+    function syncSttButtons() {
+      document.querySelectorAll("#homeSttToggle .seg-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.stt === appState.sttEngine);
+      });
+    }
+
+    document.querySelectorAll("#homeSttToggle .seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        appState.sttEngine = btn.dataset.stt;
+        persistState();
+        syncSttButtons();
+      });
+    });
 
     document.querySelectorAll("#homeModeToggle .seg-btn, #sessionModeToggle .seg-btn").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -1345,6 +1482,7 @@
         sel.prepend(opt);
       }
       sel.value = appState.model;
+      document.getElementById("sttEngineSelect").value = appState.sttEngine;
       document.getElementById("silenceTimeoutSelect").value = String(appState.silenceTimeoutMs);
       document.getElementById("smartExtendCheck").checked = appState.smartExtend;
       document.getElementById("btWakeToneCheck").checked = appState.btWakeTone;
@@ -1356,15 +1494,27 @@
     function closeSettings() { document.getElementById("settingsModal").classList.remove("open"); }
     document.getElementById("openSettingsBtn").addEventListener("click", openSettings);
 
+    function applyJpVisibilityToLog() {
+      const show = Boolean(appState.showJp);
+      document.querySelectorAll("#chatLog .msg.ai.tap-jp").forEach(div => {
+        const jpEl = div.querySelector(".msg-jp");
+        const hintEl = div.querySelector(".msg-jp-hint");
+        if (jpEl) jpEl.classList.toggle("hidden", !show);
+        if (hintEl) hintEl.classList.toggle("hidden", show);
+      });
+    }
+
     function saveSettings() {
       appState.apiKey = document.getElementById("apiKeyInput").value.trim();
       appState.model = document.getElementById("modelSelect").value;
+      appState.sttEngine = document.getElementById("sttEngineSelect").value;
       appState.silenceTimeoutMs = Number(document.getElementById("silenceTimeoutSelect").value);
       appState.smartExtend = document.getElementById("smartExtendCheck").checked;
       appState.btWakeTone = document.getElementById("btWakeToneCheck").checked;
       appState.showJp = document.getElementById("showJpCheck").checked;
       session.manualTurnOnly = (appState.silenceTimeoutMs === 0);
       updateTurnModeButton();
+      applyJpVisibilityToLog();
       persistState();
       renderHome();
       closeSettings();
@@ -1406,7 +1556,7 @@
       if (!key) { status.textContent = "⚠️ APIキー未入力"; return; }
       status.textContent = "テスト中...";
       try {
-        const out = await callGeminiRaw(key, model, "Reply OK", []);
+        await callGeminiRaw(key, model, "Reply OK", []);
         status.textContent = `✅ OK (${model})`;
       } catch (e) { status.textContent = "❌ " + e.message; }
     }
@@ -1447,6 +1597,24 @@
       }
     }
 
+    function pickSupportedAudioMime() {
+      if (!window.MediaRecorder) return "";
+      const candidates = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"];
+      return candidates.find(m => MediaRecorder.isTypeSupported(m)) || "";
+    }
+
+    function blobToBase64(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const res = String(reader.result || "");
+          resolve(res.includes(",") ? res.split(",")[1] : res);
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+    }
+
     /* =========================
        SESSION LIFECYCLE
     ========================= */
@@ -1482,8 +1650,30 @@
       const div = document.createElement("div");
       div.className = `msg ${role}`;
       const label = role === "ai" ? AVATARS[appState.avatar].name : (role === "user" ? "あなた" : "システム");
-      div.innerHTML = `<div class="msg-meta">${label}</div><div>${escapeHtml(text)}</div>` +
-        (jp && appState.showJp ? `<div class="msg-jp">${escapeHtml(jp)}</div>` : "");
+
+      let jpHtml = "";
+      if (role === "ai" && jp) {
+        div.classList.add("tap-jp");
+        const isShown = Boolean(appState.showJp);
+        jpHtml =
+          `<div class="msg-jp-hint ${isShown ? "hidden" : ""}">👆 タップで日本語訳</div>` +
+          `<div class="msg-jp ${isShown ? "" : "hidden"}">${escapeHtml(jp)}</div>`;
+      } else if (jp && appState.showJp) {
+        jpHtml = `<div class="msg-jp">${escapeHtml(jp)}</div>`;
+      }
+
+      div.innerHTML = `<div class="msg-meta">${label}</div><div>${escapeHtml(text)}</div>` + jpHtml;
+
+      if (role === "ai" && jp) {
+        div.addEventListener("click", () => {
+          const jpEl = div.querySelector(".msg-jp");
+          const hintEl = div.querySelector(".msg-jp-hint");
+          if (!jpEl) return;
+          const nowHidden = jpEl.classList.toggle("hidden");
+          if (hintEl) hintEl.classList.toggle("hidden", !nowHidden);
+        });
+      }
+
       log.appendChild(div);
       log.scrollTop = log.scrollHeight;
 
@@ -1492,7 +1682,7 @@
     }
 
     function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+      return String(str ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     }
 
     async function requestWakeLock() {
@@ -1524,8 +1714,10 @@
       if (session.manualTurnOnly) {
         clearGraceTimer();
         document.getElementById("silenceCountdown").textContent = "✋ 手動送信モード（途中で切れません）";
-      } else if (getCombinedTranscript()) {
+      } else if (appState.sttEngine === "browser" && getCombinedTranscript()) {
         scheduleGraceSend();
+      } else if (appState.sttEngine === "gemini_audio" && session.hasSpokenAudio) {
+        scheduleGraceSendAudio();
       }
     }
 
@@ -1546,6 +1738,9 @@
       document.getElementById("sessionAvatarWrap").innerHTML = AVATARS[appState.avatar].svg;
       document.getElementById("sessionTopicLabel").textContent = `💬 ${activeTopic}`;
       document.getElementById("sessionHintText").style.display = "none";
+      document.getElementById("liveBoxTitle").textContent = appState.sttEngine === "gemini_audio"
+        ? "🎙️ あなたの発話（AI高精度）"
+        : "🎤 あなたの発話（リアルタイム）";
       document.getElementById("liveTranscriptText").innerHTML = `<span class="live-placeholder">AIの挨拶を待っています...</span>`;
       syncModeButtons();
       updateTurnModeButton();
@@ -1554,7 +1749,7 @@
       await refreshAudioDevices();
       await requestWakeLock();
       startTimer();
-      await sendToGeminiAndSpeak(null, activeTopic);
+      await sendToGeminiAndSpeak({ text: null, topicForStart: activeTopic });
     }
 
     function startTimer() {
@@ -1576,45 +1771,82 @@
       }, 1000);
     }
 
-    function buildConversationSystemPrompt(topic) {
+    function buildConversationSystemPrompt(topic, isDirectAudio = false) {
       const modeInstruction = appState.mode === "instant"
         ? "MODE: Instant Correction. Briefly suggest ONE more natural version in 1 short sentence if helpful, then ask a natural follow-up question."
         : "MODE: Tempo-Focused. Do NOT correct grammar during the chat. Keep the conversation warm and flowing.";
+
+      const audioRule = isDirectAudio
+        ? `The learner's latest turn is provided as raw AUDIO recorded in a car (possibly with road noise or Japanese-accented English).
+Listen carefully to the audio, accurately transcribe what the learner actually said into "user_transcript" (if they spoke no meaningful words or only noise, set "user_transcript" to ""), and respond warmly.`
+        : `The learner's text comes from in-car speech recognition, so minor transcription errors or homophones may occur. Infer their true intended meaning smoothly from context without acting confused.`;
 
       return `You are ${AVATARS[appState.avatar].name}, a warm, patient English conversation partner riding with a Japanese adult learner who is driving a car.
 Learner's goal: speaking agility (瞬発力).
 Topic: ${topic}
 ${modeInstruction}
+${audioRule}
 
 CRITICAL RULES:
 1. Keep your English reply concise (2-3 short spoken sentences, under 45 words) and end with ONE clear question.
-2. Output strictly valid JSON: {"en": "spoken English without emojis/markdown", "jp": "concise Japanese translation"}`;
+2. Output strictly valid JSON:
+   ${isDirectAudio ? '{"user_transcript": "accurate transcript of learner audio", "en": "your spoken English reply", "jp": "concise Japanese translation"}' : '{"en": "your spoken English reply without emojis/markdown", "jp": "concise Japanese translation"}'}`;
     }
 
-    async function sendToGeminiAndSpeak(userText, topicForStart = "") {
-      stopRecognitionCompletely();
+    async function sendToGeminiAndSpeak({ text = null, audioBase64 = null, audioMime = "audio/webm", topicForStart = "" }) {
+      stopAllListening();
       clearGraceTimer();
       resetSpeechBuffers();
-      setPhase("THINKING", "考え中...");
+      setPhase("THINKING", audioBase64 ? "AIが聞き取り＆思考中..." : "考え中...");
 
       const topic = topicForStart || document.getElementById("customTopicInput").value.trim() || appState.topic;
-      if (userText) {
-        session.history.push({ role: "user", text: userText });
-        addChatMessage("user", userText);
+      const isDirectAudio = Boolean(audioBase64);
+
+      if (text) {
+        session.history.push({ role: "user", text });
+        addChatMessage("user", text);
       }
 
-      const apiContents = session.history.length
-        ? session.history.map(h => ({ role: h.role, parts: [{ text: h.text }] }))
-        : [{ role: "user", parts: [{ text: `Greet me warmly for our ${appState.sessionMinutes}-minute driving session on "${topic}", and ask an easy opening question.` }] }];
+      let apiContents = [];
+      if (isDirectAudio) {
+        apiContents = session.history.map(h => ({ role: h.role, parts: [{ text: h.text }] }));
+        apiContents.push({
+          role: "user",
+          parts: [
+            { inlineData: { mimeType: audioMime, data: audioBase64 } },
+            { text: "Listen to my audio, put the accurate transcript in user_transcript, and reply." }
+          ]
+        });
+      } else if (session.history.length) {
+        apiContents = session.history.map(h => ({ role: h.role, parts: [{ text: h.text }] }));
+      } else {
+        apiContents = [{ role: "user", parts: [{ text: `Greet me warmly for our ${appState.sessionMinutes}-minute driving session on "${topic}", and ask an easy opening question.` }] }];
+      }
 
       try {
-        const raw = await callGeminiWithFallback(buildConversationSystemPrompt(topic), apiContents, true);
-        let parsed = { en: raw, jp: "" };
+        const raw = await callGeminiWithFallback(buildConversationSystemPrompt(topic, isDirectAudio), apiContents, true);
+        let parsed = { en: raw, jp: "", user_transcript: "" };
         try { parsed = JSON.parse(raw); }
         catch (e) { const m = raw.match(/\{[\s\S]*\}/); if (m) parsed = JSON.parse(m[0]); }
 
-        const aiEn = (parsed.en || raw || "Let's keep going! What do you think?").trim();
-        const aiJp = (parsed.jp || "").trim();
+        if (isDirectAudio) {
+          const transcript = String(parsed.user_transcript || "").trim();
+          if (!transcript) {
+            addChatMessage("system", "🔇 音声が聞き取れませんでした。もう一度話してください。");
+            if (session.active) startListening(true);
+            return;
+          }
+          if (/\b(hint please|give me a hint|need a hint)\b/i.test(transcript)) {
+            addChatMessage("user", transcript);
+            requestHint();
+            return;
+          }
+          session.history.push({ role: "user", text: transcript });
+          addChatMessage("user", transcript);
+        }
+
+        const aiEn = String(parsed.en || "Let's keep going! What do you think?").trim();
+        const aiJp = String(parsed.jp || "").trim();
 
         session.lastAiEnglish = aiEn;
         session.history.push({ role: "model", text: aiEn, jp: aiJp });
@@ -1626,7 +1858,7 @@ CRITICAL RULES:
           setPhase("COOLDOWN", "マイク準備");
           setTimeout(() => {
             if (session.active) startListening(true);
-          }, session.isBluetooth ? 420 : 180);
+          }, session.isBluetooth ? 480 : 200);
         });
       } catch (err) {
         setPhase("ERROR", "通信エラー");
@@ -1635,22 +1867,224 @@ CRITICAL RULES:
     }
 
     /* ============================================================
-       HESITATION-PROOF SPEECH RECOGNITION (ACCUMULATE + GRACE TIMER)
-       - Android Chrome's onend NEVER immediately cuts off the turn!
-       - Instead, recognized text is accumulated across pauses,
-         and the mic seamlessly restarts to catch the rest of your sentence.
-       - Turn only ends after the full silence grace period expires
-         (with auto-extension for incomplete endings) OR when you tap 送信.
+       UNIFIED LISTENING ROUTER
     ============================================================ */
+    function stopAllListening() {
+      stopRecognitionCompletely();
+      stopDirectAudioRecording(false);
+    }
+
+    function startListening(isFreshTurn = false) {
+      if (!session.active) return;
+      if (appState.sttEngine === "gemini_audio" && window.MediaRecorder) {
+        startDirectAudioListening();
+      } else {
+        startBrowserSpeechListening(isFreshTurn);
+      }
+    }
+
+    /* ---------- ENGINE 1: GEMINI DIRECT AUDIO (HIGH ACCURACY) ---------- */
+    async function startDirectAudioListening() {
+      stopAllListening();
+      clearGraceTimer();
+
+      const meterWrap = document.getElementById("volumeMeterWrap");
+      const meterFill = document.getElementById("volumeMeterFill");
+      const volState = document.getElementById("volumeStateText");
+      const liveText = document.getElementById("liveTranscriptText");
+
+      meterWrap.classList.add("visible");
+      meterFill.style.width = "0%";
+      volState.textContent = "準備";
+      liveText.className = "live-placeholder";
+      liveText.textContent = "🟢 録音待機中... 英語で話してください（日本語が混ざってもOK）";
+      setPhase("LISTENING", "AI聞き取り中");
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          audio: {
+            echoCancellation: true,
+            noiseSuppression: true,
+            autoGainControl: true
+          }
+        });
+        if (!session.active || session.phase !== "LISTENING") {
+          stream.getTracks().forEach(t => t.stop());
+          return;
+        }
+        session.mediaStream = stream;
+
+        const mime = pickSupportedAudioMime();
+        session.audioMimeType = (mime || "audio/webm").split(";")[0];
+        session.audioChunks = [];
+        session.hasSpokenAudio = false;
+        session.audioStartTs = Date.now();
+        session.noiseFloor = 10;
+
+        const recorder = new MediaRecorder(stream, mime ? { mimeType: mime, audioBitsPerSecond: 24000 } : undefined);
+        session.mediaRecorder = recorder;
+        recorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) session.audioChunks.push(e.data);
+        };
+        recorder.start(250);
+
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!session.audioCtx) session.audioCtx = new AC();
+        if (session.audioCtx.state === "suspended") await session.audioCtx.resume();
+
+        const src = session.audioCtx.createMediaStreamSource(stream);
+        const analyser = session.audioCtx.createAnalyser();
+        analyser.fftSize = 512;
+        src.connect(analyser);
+        session.analyser = analyser;
+
+        const dataArr = new Uint8Array(analyser.frequencyBinCount);
+        let calibrationSamples = [];
+
+        const tickVad = () => {
+          if (!session.active || session.phase !== "LISTENING" || !session.analyser) return;
+          analyser.getByteTimeDomainData(dataArr);
+          let sumSq = 0;
+          for (let i = 0; i < dataArr.length; i++) {
+            const v = (dataArr[i] - 128) / 128;
+            sumSq += v * v;
+          }
+          const rms = Math.sqrt(sumSq / dataArr.length) * 100;
+          const displayPct = Math.min(100, Math.round(rms * 4.5));
+          meterFill.style.width = displayPct + "%";
+
+          const elapsed = Date.now() - session.audioStartTs;
+          if (elapsed < 450) {
+            calibrationSamples.push(rms);
+            if (calibrationSamples.length > 0) {
+              const avg = calibrationSamples.reduce((a, b) => a + b, 0) / calibrationSamples.length;
+              session.noiseFloor = Math.max(1.5, Math.min(18, avg));
+            }
+            volState.textContent = "調整中";
+          } else {
+            const speechThreshold = Math.max(session.noiseFloor * 1.9 + 2.2, 4.2);
+            if (rms > speechThreshold) {
+              if (!session.hasSpokenAudio) {
+                session.hasSpokenAudio = true;
+                liveText.className = "live-text";
+                liveText.textContent = "🗣️ 発話を録音中... 話し終わったら少し待つか「📤 送信」";
+              }
+              volState.textContent = "🗣️ 発話";
+              volState.style.color = "var(--accent)";
+              scheduleGraceSendAudio();
+            } else {
+              session.noiseFloor = session.noiseFloor * 0.992 + rms * 0.008;
+              volState.textContent = session.hasSpokenAudio ? "待機中" : "無音";
+              volState.style.color = "var(--text-muted)";
+            }
+          }
+
+          session.vadRafId = requestAnimationFrame(tickVad);
+        };
+        tickVad();
+      } catch (err) {
+        meterWrap.classList.remove("visible");
+        setPhase("ERROR", "マイク起動失敗");
+        addChatMessage("system", `⚠️ 録音開始エラー(${err.name})。標準モードに切替えるかマイク権限を確認してください。`);
+      }
+    }
+
+    function scheduleGraceSendAudio(extraMs = 0) {
+      clearGraceTimer();
+      if (session.manualTurnOnly || appState.silenceTimeoutMs === 0) {
+        document.getElementById("silenceCountdown").textContent = "✋ 話し終えたら「📤 送信」";
+        return;
+      }
+
+      const waitMs = Number(appState.silenceTimeoutMs || 4500) + extraMs;
+      session.graceTotalMs = waitMs;
+      session.graceDeadline = Date.now() + waitMs;
+
+      const wrap = document.getElementById("graceBarWrap");
+      const fill = document.getElementById("graceBarFill");
+      wrap.classList.add("visible");
+      fill.style.width = "100%";
+
+      const updateBar = () => {
+        const remain = Math.max(0, session.graceDeadline - Date.now());
+        fill.style.width = Math.min(100, (remain / session.graceTotalMs) * 100) + "%";
+        document.getElementById("silenceCountdown").textContent = `送信まで ${(remain / 1000).toFixed(1)}秒`;
+      };
+      updateBar();
+      session.graceInterval = setInterval(updateBar, 100);
+
+      session.graceTimer = setTimeout(() => {
+        clearGraceTimer();
+        if (session.active && session.phase === "LISTENING") {
+          stopDirectAudioRecording(true);
+        }
+      }, waitMs);
+    }
+
+    function stopDirectAudioRecording(shouldSend = false) {
+      if (session.vadRafId) {
+        cancelAnimationFrame(session.vadRafId);
+        session.vadRafId = null;
+      }
+      session.analyser = null;
+      document.getElementById("volumeMeterWrap").classList.remove("visible");
+
+      const rec = session.mediaRecorder;
+      const stream = session.mediaStream;
+      session.mediaRecorder = null;
+      session.mediaStream = null;
+
+      if (rec && rec.state !== "inactive") {
+        if (shouldSend) {
+          rec.onstop = async () => {
+            if (stream) stream.getTracks().forEach(t => t.stop());
+            const blob = new Blob(session.audioChunks, { type: session.audioMimeType });
+            session.audioChunks = [];
+            if (blob.size < 1200) {
+              if (session.active) startListening(true);
+              return;
+            }
+            try {
+              const b64 = await blobToBase64(blob);
+              sendToGeminiAndSpeak({ audioBase64: b64, audioMime: session.audioMimeType });
+            } catch (e) {
+              addChatMessage("system", "音声変換エラー: " + e.message);
+              if (session.active) startListening(true);
+            }
+          };
+        } else {
+          rec.onstop = () => {
+            if (stream) stream.getTracks().forEach(t => t.stop());
+            session.audioChunks = [];
+          };
+        }
+        try { rec.stop(); } catch (e) {
+          if (stream) stream.getTracks().forEach(t => t.stop());
+        }
+      } else if (stream) {
+        stream.getTracks().forEach(t => t.stop());
+      }
+    }
+
+    /* ---------- ENGINE 2: IMPROVED BROWSER SPEECH RECOGNITION ---------- */
     function resetSpeechBuffers() {
       session.accumulatedFinal = "";
       session.currentSegmentFinal = "";
       session.currentSegmentInterim = "";
     }
 
+    function appendDeduplicated(base, addition) {
+      const a = base.trim();
+      const b = addition.trim();
+      if (!a) return b;
+      if (!b) return a;
+      if (a.toLowerCase().endsWith(b.toLowerCase())) return a;
+      return `${a} ${b}`.replace(/\s+/g, " ").trim();
+    }
+
     function getCombinedTranscript() {
-      return [session.accumulatedFinal, session.currentSegmentFinal, session.currentSegmentInterim]
-        .filter(Boolean).join(" ").replace(/\s+/g, " ").trim();
+      const merged = appendDeduplicated(session.accumulatedFinal, session.currentSegmentFinal);
+      return appendDeduplicated(merged, session.currentSegmentInterim);
     }
 
     function clearGraceTimer() {
@@ -1691,8 +2125,7 @@ CRITICAL RULES:
 
       const updateBar = () => {
         const remain = Math.max(0, session.graceDeadline - Date.now());
-        const pct = Math.min(100, (remain / session.graceTotalMs) * 100);
-        fill.style.width = pct + "%";
+        fill.style.width = Math.min(100, (remain / session.graceTotalMs) * 100) + "%";
         const sec = (remain / 1000).toFixed(1);
         document.getElementById("silenceCountdown").textContent =
           (isSmartExtended ? `🧠 続き待機中 ` : `送信まで `) + `${sec}秒`;
@@ -1711,8 +2144,17 @@ CRITICAL RULES:
 
     function extendThinkingTime() {
       if (!session.active || session.phase !== "LISTENING") return;
+      if (appState.sttEngine === "gemini_audio") {
+        if (session.hasSpokenAudio) {
+          scheduleGraceSendAudio(5000);
+          document.getElementById("silenceCountdown").textContent = "⏳ +5秒延長しました！続きをどうぞ";
+        } else {
+          document.getElementById("silenceCountdown").textContent = "⏳ ゆっくりどうぞ（待機中）";
+        }
+        return;
+      }
       if (getCombinedTranscript()) {
-        scheduleGraceSend(5000); // Add +5 seconds right now
+        scheduleGraceSend(5000);
         document.getElementById("silenceCountdown").textContent = "⏳ +5秒延長しました！続きをどうぞ";
       } else {
         document.getElementById("silenceCountdown").textContent = "⏳ ゆっくりどうぞ（待機中）";
@@ -1727,6 +2169,7 @@ CRITICAL RULES:
         r.onresult = null;
         r.onend = null;
         r.onerror = null;
+        r.onspeechstart = null;
         try { r.abort(); } catch (e) {}
       }
     }
@@ -1743,9 +2186,8 @@ CRITICAL RULES:
       }
     }
 
-    function startListening(isFreshTurn = false) {
-      if (!session.active) return;
-      stopRecognitionCompletely();
+    function startBrowserSpeechListening(isFreshTurn = false) {
+      stopAllListening();
 
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) {
@@ -1756,13 +2198,10 @@ CRITICAL RULES:
       if (isFreshTurn) {
         resetSpeechBuffers();
         clearGraceTimer();
-      } else {
-        // Carry over previous segment without losing words!
-        if (session.currentSegmentFinal || session.currentSegmentInterim) {
-          session.accumulatedFinal = getCombinedTranscript();
-          session.currentSegmentFinal = "";
-          session.currentSegmentInterim = "";
-        }
+      } else if (session.currentSegmentFinal || session.currentSegmentInterim) {
+        session.accumulatedFinal = getCombinedTranscript();
+        session.currentSegmentFinal = "";
+        session.currentSegmentInterim = "";
       }
 
       updateLiveBox();
@@ -1771,15 +2210,28 @@ CRITICAL RULES:
       const rec = new SR();
       rec.lang = "en-US";
       rec.interimResults = true;
-      rec.continuous = false; // Reliable across Android + BT HFP when paired with buffer accumulation
-      rec.maxAlternatives = 1;
+      rec.continuous = false;
+      rec.maxAlternatives = 3;
       session.recognition = rec;
+
+      rec.onspeechstart = () => {
+        if (session.active && session.phase === "LISTENING") {
+          document.getElementById("sessionStatusText").textContent = "🗣️ 発話検知中";
+        }
+      };
 
       rec.onresult = (event) => {
         let fin = "";
         let intr = "";
         for (let i = 0; i < event.results.length; i++) {
-          const t = event.results[i][0].transcript;
+          let best = event.results[i][0];
+          for (let j = 1; j < event.results[i].length; j++) {
+            const alt = event.results[i][j];
+            if (alt && alt.transcript && (alt.confidence > (best.confidence || 0))) {
+              best = alt;
+            }
+          }
+          const t = best ? best.transcript : "";
           if (event.results[i].isFinal) fin += t + " ";
           else intr += t + " ";
         }
@@ -1787,7 +2239,6 @@ CRITICAL RULES:
         session.currentSegmentInterim = intr.trim();
         updateLiveBox();
 
-        // User is actively speaking -> reset grace countdown
         if (getCombinedTranscript()) {
           scheduleGraceSend();
         }
@@ -1804,8 +2255,6 @@ CRITICAL RULES:
 
       rec.onend = () => {
         if (!session.active || session.phase !== "LISTENING") return;
-        // CRITICAL FIX: Do NOT send immediately on Android Chrome's short pause!
-        // Save what was heard so far and smoothly reopen mic while grace timer continues.
         session.accumulatedFinal = getCombinedTranscript();
         session.currentSegmentFinal = "";
         session.currentSegmentInterim = "";
@@ -1817,32 +2266,37 @@ CRITICAL RULES:
 
         session.watchdogTimer = setTimeout(() => {
           if (session.active && session.phase === "LISTENING") {
-            startListening(false); // Seamless continuation!
+            startBrowserSpeechListening(false);
           }
-        }, 220);
+        }, 60);
       };
 
       try {
         rec.start();
       } catch (e) {
         session.watchdogTimer = setTimeout(() => {
-          if (session.active && session.phase === "LISTENING") startListening(false);
-        }, 400);
+          if (session.active && session.phase === "LISTENING") startBrowserSpeechListening(false);
+        }, 300);
       }
     }
 
     function handleUserSpeechReady(text) {
-      stopRecognitionCompletely();
+      stopAllListening();
       clearGraceTimer();
-      const lower = text.toLowerCase();
-      if (/\b(hint please|give me a hint|need a hint)\b/.test(lower)) {
+      if (/\b(hint please|give me a hint|need a hint)\b/i.test(text)) {
         requestHint();
         return;
       }
-      sendToGeminiAndSpeak(text);
+      sendToGeminiAndSpeak({ text });
     }
 
     function forceSendTranscript() {
+      if (!session.active || session.phase !== "LISTENING") return;
+      if (appState.sttEngine === "gemini_audio" && session.mediaRecorder) {
+        clearGraceTimer();
+        stopDirectAudioRecording(true);
+        return;
+      }
       const captured = getCombinedTranscript();
       if (captured) {
         handleUserSpeechReady(captured);
@@ -1859,11 +2313,11 @@ CRITICAL RULES:
 
     function replayLastAi() {
       if (!session.lastAiEnglish) return;
-      stopRecognitionCompletely();
+      stopAllListening();
       clearGraceTimer();
       setPhase("SPEAKING", "再生中");
       speakText(session.lastAiEnglish, "en-US", () => {
-        if (session.active) setTimeout(() => startListening(false), session.isBluetooth ? 400 : 160);
+        if (session.active) setTimeout(() => startListening(false), session.isBluetooth ? 450 : 180);
       });
     }
 
@@ -1872,7 +2326,7 @@ CRITICAL RULES:
     ========================= */
     async function requestHint() {
       if (!session.active) return;
-      stopRecognitionCompletely();
+      stopAllListening();
       clearGraceTimer();
       stopSpeaking();
       setPhase("THINKING", "ヒント作成中");
@@ -1893,7 +2347,7 @@ Output strictly JSON: {"starters": ["phrase 1...", "phrase 2..."], "spoken": "Tr
 
         setPhase("SPEAKING", "ヒント発話中");
         speakText(parsed.spoken || `Try saying: ${starters[0]}, or ${starters[1]}`, "en-US", () => {
-          if (session.active) setTimeout(() => startListening(false), session.isBluetooth ? 400 : 180);
+          if (session.active) setTimeout(() => startListening(false), session.isBluetooth ? 450 : 180);
         });
       } catch (e) {
         addChatMessage("system", "ヒントエラー: " + e.message);
@@ -1902,12 +2356,61 @@ Output strictly JSON: {"starters": ["phrase 1...", "phrase 2..."], "spoken": "Tr
     }
 
     /* =========================
-       FINISH & CEFR EVALUATION
+       FINISH & CEFR EVALUATION (OBJECT-SAFE RENDERER)
     ========================= */
+    function safeTextify(val) {
+      if (val == null) return "";
+      if (typeof val === "string") return val;
+      if (Array.isArray(val)) return val.map(v => safeTextify(v)).filter(Boolean).join("\n");
+      if (typeof val === "object") {
+        return Object.entries(val).map(([k, v]) => `${k}: ${safeTextify(v)}`).join("\n");
+      }
+      return String(val);
+    }
+
+    function renderRephraseExamples(container, rawItems) {
+      container.innerHTML = "";
+      if (!rawItems) {
+        container.textContent = "言い換え例はありませんでした。";
+        return;
+      }
+      const list = Array.isArray(rawItems) ? rawItems : [rawItems];
+      if (!list.length) {
+        container.textContent = "言い換え例はありませんでした。";
+        return;
+      }
+
+      list.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "rephrase-card";
+
+        if (typeof item === "string") {
+          card.innerHTML = `<div class="rephrase-note">${escapeHtml(item)}</div>`;
+        } else if (item && typeof item === "object") {
+          const orig = item.original || item.before || item.user || item.learner || item.said || "";
+          const nat = item.natural || item.after || item.better || item.rephrase || item.suggestion || item.improved || item.english || "";
+          const note = item.note || item.explanation || item.reason || item.jp || item.japanese || item.comment || "";
+
+          if (orig || nat || note) {
+            card.innerHTML =
+              (orig ? `<div class="rephrase-orig">🗣️ あなた: ${escapeHtml(safeTextify(orig))}</div>` : "") +
+              (nat ? `<div class="rephrase-nat">✨ 自然な表現: ${escapeHtml(safeTextify(nat))}</div>` : "") +
+              (note ? `<div class="rephrase-note">📝 ${escapeHtml(safeTextify(note))}</div>` : "");
+          } else {
+            const parts = Object.values(item).map(v => safeTextify(v)).filter(Boolean);
+            card.innerHTML = `<div class="rephrase-note">${escapeHtml(parts.join("\n"))}</div>`;
+          }
+        } else {
+          card.textContent = String(item);
+        }
+        container.appendChild(card);
+      });
+    }
+
     async function finishSessionAndEvaluate() {
       session.active = false;
       clearInterval(session.timerId);
-      stopRecognitionCompletely();
+      stopAllListening();
       clearGraceTimer();
       stopSpeaking();
       releaseWakeLock();
@@ -1930,7 +2433,7 @@ Output strictly JSON: {"starters": ["phrase 1...", "phrase 2..."], "spoken": "Tr
         document.getElementById("evalCefr").textContent = appState.lastCefr;
         document.getElementById("evalAgility").textContent = "-";
         document.getElementById("evalGood").textContent = "お疲れさまでした！次回は短い一言から話してみましょう。";
-        document.getElementById("evalRephrase").textContent = "発話ログがありませんでした。";
+        renderRephraseExamples(document.getElementById("evalRephrase"), ["発話ログがありませんでした。"]);
         document.getElementById("evalNext").textContent = "まずは Yes / No に一言足す練習から始めましょう。";
         session.lastEvalSpeechJp = "セッションお疲れさまでした。次回は短い一言から声に出してみましょう。";
         return;
@@ -1938,29 +2441,35 @@ Output strictly JSON: {"starters": ["phrase 1...", "phrase 2..."], "spoken": "Tr
 
       const transcript = session.history.map(h => `${h.role === "user" ? "Learner" : "Partner"}: ${h.text}`).join("\n");
       const evalPrompt = `You are an expert English speaking coach evaluating a Japanese driver's conversation log.
-Return strictly valid JSON in Japanese:
-- "cefr": estimated speaking CEFR level (e.g., "A2+", "B1", "B1+", "B2")
-- "agility_score": integer 0-100
-- "good_points": concise praise in Japanese
-- "rephrase_examples": 2-3 specific natural English rephrases with Japanese notes
-- "next_challenge": concrete next step in Japanese
-- "spoken_summary_jp": warm 30-second spoken Japanese summary (plain text, no bullets)`;
+Return strictly valid JSON with this EXACT structure:
+{
+  "cefr": "A2+ | B1 | B1+ | B2 etc.",
+  "agility_score": 78,
+  "good_points": "2-3 sentences of concrete praise in Japanese (plain string)",
+  "rephrase_examples": [
+    {
+      "original": "actual English phrase the learner said",
+      "natural": "more natural English expression",
+      "note": "brief Japanese explanation of why it sounds more natural"
+    }
+  ],
+  "next_challenge": "concrete next step in Japanese to reach the next CEFR level (plain string)",
+  "spoken_summary_jp": "warm 30-second spoken Japanese summary suitable for listening while driving (plain text, no symbols)"
+}`;
 
       try {
         const raw = await callGeminiWithFallback(evalPrompt, [{ role: "user", parts: [{ text: transcript }] }], true);
         const data = JSON.parse(raw.match(/\{[\s\S]*\}/)?.[0] || raw);
 
-        appState.lastCefr = data.cefr || "B1";
+        appState.lastCefr = safeTextify(data.cefr) || "B1";
         persistState();
 
-        document.getElementById("evalCefr").textContent = data.cefr || "B1";
+        document.getElementById("evalCefr").textContent = appState.lastCefr;
         document.getElementById("evalAgility").textContent = `${data.agility_score ?? 75}点`;
-        document.getElementById("evalGood").textContent = data.good_points || "";
-        document.getElementById("evalRephrase").textContent = Array.isArray(data.rephrase_examples)
-          ? data.rephrase_examples.join("\n")
-          : (data.rephrase_examples || "");
-        document.getElementById("evalNext").textContent = data.next_challenge || "";
-        session.lastEvalSpeechJp = data.spoken_summary_jp || `お疲れさまでした。推定レベルは${data.cefr}、瞬発力は${data.agility_score}点です。${data.next_challenge}`;
+        document.getElementById("evalGood").textContent = safeTextify(data.good_points);
+        renderRephraseExamples(document.getElementById("evalRephrase"), data.rephrase_examples);
+        document.getElementById("evalNext").textContent = safeTextify(data.next_challenge);
+        session.lastEvalSpeechJp = safeTextify(data.spoken_summary_jp) || `お疲れさまでした。推定レベルは${appState.lastCefr}、瞬発力は${data.agility_score}点です。${safeTextify(data.next_challenge)}`;
 
         document.getElementById("evalLoading").style.display = "none";
         document.getElementById("evalContent").style.display = "block";
